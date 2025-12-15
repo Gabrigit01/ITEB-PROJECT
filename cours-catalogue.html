@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue de Formations Anglais | ITEB AFRICA</title>
+    <meta name="description" content="Découvrez le catalogue complet des formations ITEB Africa : Anglais Général (A1-C2), Préparation aux tests (TOEFL/IELTS) et Coaching Professionnel.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Formations Vert) */
+        /* ========================================= */
+        :root {
+            --primary-color: #28a745; /* Vert - Thème Formations */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            /* Couleurs de Thèmes pour la Navigation (Réutilisées) */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1;
+            --color-resources: #00bcd4;
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #218c39; border-color: #218c39; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Mise à jour)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        /* NOTE: Learn English (Vert) devient Nos Formations (Vert) */
+        .nav-item-formations .nav-link { border-color: var(--color-learning); } 
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); }
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style Actif pour la Navigation Formations */
+        .nav-item-formations .nav-link { border-bottom: 3px solid var(--color-learning); } 
+        .nav-dropdown a.active-subpage { font-weight: 700; background-color: var(--light-grey); }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES              */
+        /* ================================================= */
+        .hero-subpage { 
+            padding-top: 50px; 
+            padding-bottom: 50px; 
+            background-color: var(--primary-color); /* Vert */
+            color: var(--white-color); 
+            text-align: center;
+        }
+        .hero-subpage h1 { 
+            font-size: 3em; 
+            line-height: 1.1; 
+            font-weight: 800;
+            color: var(--white-color); 
+        }
+        .hero-subpage .subtitle { 
+            font-size: 1.3em; 
+            color: rgba(255, 255, 255, 0.9); 
+            max-width: 900px; 
+            margin: 0 auto 25px auto; 
+        }
+        
+        /* --- Cartes du Catalogue (Point d'ancrage) --- */
+        .catalogue-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .catalogue-card {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--primary-color);
+            text-align: center;
+        }
+        .catalogue-card i {
+            font-size: 3.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .catalogue-card h3 {
+            font-size: 1.8em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        .catalogue-card p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-formations">
+                            <a href="cours-catalogue.html" class="nav-link">Nos Formations</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li class="first leaf"><a href="cours-catalogue.html#niveaux" class="active-subpage">Anglais Général (A1 - C2)</a></li>
+                                <li class="leaf"><a href="cours-catalogue.html#tests">Préparation TOEFL & IELTS</a></li>
+                                <li class="last leaf"><a href="cours-catalogue.html#coaching">Coaching Professionnel</a></li> 
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html">Aptis</a></li>
+                                <li class="leaf"><a href="other-english-exams.html">Autres Examens d'Anglais</a></li>
+                                <li class="leaf"><a href="international-exams-services.html">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="international-exams-services.html">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="corporate-solutions.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="corporate-solutions.html">Solutions Entreprises</a></li>
+                                <li><a href="teachers-resources.html">Ressources Enseignants</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#contact-section" class="btn btn-secondary">
+                    <i class='bx bxs-quote-alt-right' style="margin-right: 5px;"></i> Devis / Test de Niveau
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Le Catalogue Complet de Nos Formations d'Anglais</h1>
+                    <p class="subtitle">Que vous soyez débutant, professionnel cherchant à se certifier, ou futur étudiant, nous avons le cours adapté à vos objectifs.</p>
+                    <a href="#niveaux" class="btn btn-secondary btn-large btn-cta">
+                        <i class="fas fa-scroll" style="margin-right: 8px;"></i> Commencer l'Exploration
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="niveaux" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Anglais Général : Construire votre Maîtrise (A1 à C2)</h2>
+                    <p>Développez vos compétences en communication quotidienne, du niveau débutant au niveau avancé.</p>
+                </header>
+                
+                <div class="catalogue-card-grid">
+                    
+                    <div class="catalogue-card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Niveaux A1 & A2 (Débutant)</h3>
+                        <p>Apprendre les bases, se présenter, comprendre des phrases simples et interagir dans des situations familières.</p>
+                        <a href="contact.html?formation=General-A1" class="btn btn-primary">En savoir plus</a>
+                    </div>
+                    
+                    <div class="catalogue-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Niveaux B1 & B2 (Intermédiaire)</h3>
+                        <p>Devenir indépendant, comprendre des sujets complexes et interagir avec aisance dans des conversations variées.</p>
+                        <a href="contact.html?formation=General-B2" class="btn btn-primary">En savoir plus</a>
+                    </div>
+                    
+                    <div class="catalogue-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Niveaux C1 & C2 (Avancé)</h3>
+                        <p>Maîtriser la langue, s'exprimer spontanément et avec fluidité, idéal pour les universitaires ou les cadres.</p>
+                        <a href="contact.html?formation=General-C1" class="btn btn-primary">En savoir plus</a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="tests" class="section-padding bg-light-grey">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Préparation TOEFL & IELTS : Visez le Meilleur Score</h2>
+                    <p>Des cours intensifs et stratégiques axés sur les techniques de test pour garantir votre succès académique et d'immigration.</p>
+                </header>
+                
+                <div style="display: flex; gap: 40px; max-width: 800px; margin: 40px auto; text-align: left;">
+                    <div style="flex: 1; border-left: 3px solid var(--secondary-color); padding-left: 15px;">
+                        <h3 style="color: var(--dark-blue); margin-bottom: 10px;"><i class="fab fa-apple" style="margin-right: 5px; color: var(--secondary-color);"></i> TOEFL iBT</h3>
+                        <p style="font-size: 0.95em;">Méthodes de prise de notes, simulations complètes et focus sur les sections Speaking et Writing académiques.</p>
+                        <a href="contact.html?formation=Prep-TOEFL" class="btn btn-secondary btn-sm" style="margin-top: 10px;">Voir le programme</a>
+                    </div>
+                    <div style="flex: 1; border-left: 3px solid var(--secondary-color); padding-left: 15px;">
+                        <h3 style="color: var(--dark-blue); margin-bottom: 10px;"><i class="fas fa-book" style="margin-right: 5px; color: var(--secondary-color);"></i> IELTS Academic & General</h3>
+                        <p style="font-size: 0.95em;">Comprendre les critères de notation et pratiquer des exercices spécifiques aux modules d'écoute et de lecture complexes.</p>
+                        <a href="contact.html?formation=Prep-IELTS" class="btn btn-secondary btn-sm" style="margin-top: 10px;">Voir le programme</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="coaching" class="section-padding">
+            <div class="container" style="max-width: 900px;">
+                <header class="section-header">
+                    <h2>Coaching Professionnel : Anglais des Affaires et Compétences Spécifiques</h2>
+                    <p>Formation sur mesure pour les professionnels : réunions, présentations, négociation et rédaction de rapports.</p>
+                </header>
+                
+                <ul style="list-style: none; padding: 0;">
+                    <li style="background-color: var(--light-grey); padding: 15px 20px; margin-bottom: 10px; border-radius: var(--border-radius); border-left: 4px solid var(--primary-color);"><i class="fas fa-briefcase" style="color: var(--primary-color); margin-right: 15px;"></i> Anglais pour les réunions et la négociation internationale</li>
+                    <li style="background-color: var(--light-grey); padding: 15px 20px; margin-bottom: 10px; border-radius: var(--border-radius); border-left: 4px solid var(--primary-color);"><i class="fas fa-chart-line" style="color: var(--primary-color); margin-right: 15px;"></i> Communication et présentation en anglais (Pitchs, rapports)</li>
+                    <li style="background-color: var(--light-grey); padding: 15px 20px; margin-bottom: 10px; border-radius: var(--border-radius); border-left: 4px solid var(--primary-color);"><i class="fas fa-gavel" style="color: var(--primary-color); margin-right: 15px;"></i> Anglais juridique ou technique (Sur demande pour secteurs spécifiques)</li>
+                </ul>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="corporate-solutions.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-building" style="margin-right: 8px;"></i> Solutions sur Mesure pour Entreprises
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact-section" class="section-padding" style="background-color: var(--primary-color); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Quel est votre Niveau Actuel ?</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Commencez par notre test de niveau gratuit pour trouver la formation parfaitement adaptée.</p>
+                <a href="contact.html?topic=Test-de-Niveau" class="btn btn-large btn-secondary" style="margin-top: 25px;">
+                    <i class="fas fa-puzzle-piece" style="margin-right: 10px;"></i> Je veux faire le Test de Niveau Gratuit
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Le spécialiste de votre formation en Anglais.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Script pour le défilement fluide vers les ancres du menu
+            document.querySelectorAll('.scroll-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

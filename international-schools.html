@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications et Examens pour Écoles Internationales | ITEB AFRICA</title>
+    <meta name="description" content="ITEB AFRICA propose des services spécialisés pour les écoles internationales nécessitant la passation de tests d'anglais spécifiques (Young Learners, KET, PET) ou d'autres examens scolaires internationaux.">
+    
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Examen) */
+        /* ========================================= */
+        :root {
+            --primary-color: #e83e8c; /* Rose Examen/Certification */
+            --secondary-color: #00bcd4; /* Bleu Cyan (Accent) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            /* Couleurs de thèmes */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1; 
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden; 
+            padding-top: var(--header-height); 
+        }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #b33070; border-color: #b33070; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #0097a7; border-color: #0097a7; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+
+        /* Styles spécifiques aux Écoles Internationales */
+        .hero-schools { 
+            padding-top: 80px; padding-bottom: 80px; 
+            background-color: var(--color-business); 
+            color: var(--white-color); 
+            background-image: linear-gradient(135deg, var(--color-business) 0%, #a485db 100%);
+        }
+        .hero-schools h1 { font-size: 3.2em; line-height: 1.1; font-weight: 900; }
+        .hero-schools .subtitle { max-width: 900px; }
+
+        .service-promo-grid {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .promo-card {
+            flex: 1;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: var(--white-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary-color);
+            text-align: center;
+        }
+        .promo-card h3 {
+            color: var(--dark-blue);
+            font-size: 1.5em;
+            margin-top: 15px;
+        }
+        .promo-card i {
+            font-size: 2.5em;
+            color: var(--primary-color);
+        }
+        .promo-card.logistics { border-top-color: var(--color-learning); }
+        .promo-card.logistics i { color: var(--color-learning); }
+
+        .cert-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .cert-list li {
+            padding: 15px;
+            background-color: var(--white-color);
+            border-left: 5px solid var(--secondary-color);
+            margin-bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.03);
+            font-weight: 500;
+        }
+        .cert-list li strong { color: var(--secondary-color); margin-right: 10px; }
+        
+        @media (max-width: 900px) {
+            .service-promo-grid { flex-direction: column; }
+            .hero-schools h1 { font-size: 2.5em; }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation des cours et formations">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown theme-learning">
+                            <a href="learn-english.html" class="nav-link">Learn English</a>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-exam nav-item-exam">
+                            <a href="exam.html" class="nav-link dropdown-toggle" aria-expanded="true" aria-haspopup="true">Examens</a>
+                            <ul class="nav-dropdown">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank" title="">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html" title="">Aptis</a></li>
+                                <li class="leaf"><a href="exam.html#other-exams" title="">Autres Examens d'Anglais</a></li>
+                                <li class="leaf"><a href="international-schools.html">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="exam.html#global-exams-services">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-business">
+                            <a href="cours-catalogue.html" class="nav-link">Nos Formations</a>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-business">
+                            <a href="services-pro.html" class="nav-link">Services Pro</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#contact-school-cta" class="btn btn-primary">
+                    <i class='bx bxs-institution' style="margin-right: 5px;"></i> Partenariat École
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-schools">
+            <div class="container" style="text-align: center;">
+                <h1>Services d'Examens pour Écoles Internationales</h1>
+                <p class="subtitle">Nous travaillons en étroite collaboration avec les écoles et les institutions pour administrer les examens d'anglais Cambridge et autres tests requis par les programmes internationaux.</p>
+                <a href="#certification-list" class="btn btn-secondary btn-large btn-cta">Voir les certifications prises en charge</a>
+            </div>
+        </section>
+        
+        <section id="services-ecoles" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Notre Support pour les Institutions Éducatives</h2>
+                    <p class="section-subtitle">ITEB AFRICA simplifie l'organisation et la passation de vos examens de certification.</p>
+                </header>
+                
+                <div class="service-promo-grid">
+                    
+                    <div class="promo-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Gestion de l'Inscription</h3>
+                        <p>Nous gérons le processus complet d'inscription des élèves, assurant la conformité avec les exigences de chaque organisme d'examen (Cambridge Assessment, etc.).</p>
+                    </div>
+                    
+                    <div class="promo-card logistics">
+                        <i class="fas fa-truck-loading"></i>
+                        <h3>Logistique et Administration</h3>
+                        <p>Notre équipe assure l'administration des examens dans des conditions optimales (salles surveillées, équipement audio/visuel, respect strict des protocoles).</p>
+                    </div>
+                    
+                    <div class="promo-card" style="border-top-color: var(--secondary-color);">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Résultats et Sécurité</h3>
+                        <p>Nous garantissons la sécurité des matériaux de test et la livraison rapide des résultats officiels à l'école et aux familles.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section id="certification-list" class="section-padding" style="background-color: var(--light-grey);">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Certifications prises en charge</h2>
+                    <p class="section-subtitle">Les examens que nous aidons vos élèves à préparer et à passer.</p>
+                </header>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <ul class="cert-list">
+                        <li>
+                            <strong>Cambridge English: Young Learners (Starters, Movers, Flyers)</strong> 
+                            <span>Pour les jeunes enfants (7-12 ans). Évaluation ludique de l'anglais initial.</span>
+                        </li>
+                        <li>
+                            <strong>Cambridge English: KET / A2 Key</strong> 
+                            <span>Pour le niveau élémentaire (A2), base de l'anglais pratique au quotidien.</span>
+                        </li>
+                        <li>
+                            <strong>Cambridge English: PET / B1 Preliminary</strong> 
+                            <span>Pour le niveau intermédiaire (B1), compétence à gérer des situations courantes.</span>
+                        </li>
+                        <li>
+                            <strong>Cambridge English: FCE / B2 First</strong> 
+                            <span>Pour le niveau intermédiaire-supérieur (B2), accepté par de nombreuses universités.</span>
+                        </li>
+                        <li>
+                            <strong>IELTS for UKVI (sur demande)</strong> 
+                            <span>La version spécifique de l'IELTS pour les visas d'études au Royaume-Uni.</span>
+                        </li>
+                        <li>
+                            <strong>Divers (SAT, PSAT, etc.)</strong> 
+                            <span>Assistance administrative pour l'inscription et la passation d'autres tests scolaires internationaux.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-school-cta" class="section-padding" style="background-color: var(--dark-blue); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Partenariat Scolaire</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.9);">Directeurs, responsables pédagogiques, contactez-nous pour établir un partenariat et faciliter les certifications de vos élèves.</p>
+                <a href="contact.html?subject=Partenariat-Ecole" class="btn btn-primary btn-large" style="margin-top: 25px;">
+                    <i class="fas fa-phone-alt" style="margin-right: 10px;"></i> Prendre Contact avec la Direction
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue); color: var(--white-color);">
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0;">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; 2025 ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

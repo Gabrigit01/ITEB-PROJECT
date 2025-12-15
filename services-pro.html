@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Pro : Carrière, Rédaction et Conseil Universitaire | ITEB AFRICA</title>
+    <meta name="description" content="Accompagnement personnalisé pour la préparation aux entretiens, la rédaction de CV et lettres de motivation, et le conseil pour les admissions universitaires internationales.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Services Pro Violet) */
+        /* ========================================= */
+        :root {
+            --primary-color: #6f42c1; /* Violet - Thème Services Pro */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            /* Couleurs de Thèmes pour la Navigation (Réutilisées) */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1;
+            --color-resources: #00bcd4;
+            /* Nouveau fond pour le Hero (inspiré de l'Index) */
+            --hero-bg-image: url('images/hero-business-bg.jpg'); /* Image hypothétique de bureau ou de succès */
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #5d35a9; border-color: #5d35a9; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Standardisé)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        .nav-item-formations .nav-link { border-color: var(--color-learning); } 
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); }
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 280px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style Actif pour la Navigation Services Pro */
+        .nav-item-business .nav-link { border-bottom: 3px solid var(--color-business); } 
+        .nav-dropdown a.active-subpage { font-weight: 700; background-color: var(--light-grey); }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES (Index Style) */
+        /* ================================================= */
+        .hero-main {
+            background-image: var(--hero-bg-image);
+            background-size: cover;
+            background-position: center 30%;
+            padding: 120px 0 100px;
+            color: var(--white-color);
+            position: relative;
+            z-index: 1;
+        }
+        .hero-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(111, 66, 193, 0.85); /* 85% opacité du Violet */
+            z-index: -1;
+        }
+        .hero-main h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        .hero-main p.lead {
+            font-size: 1.4em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        /* Services Cards (Adapté pour 3 colonnes) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .service-card {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        .service-card i {
+            font-size: 3.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.5em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        /* Feature Section (Two-column layout, similar to Index) */
+        .feature-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 0;
+        }
+        .feature-section:nth-child(odd) {
+            flex-direction: row-reverse; /* Alterner l'image à droite */
+        }
+        .feature-content {
+            flex: 1;
+        }
+        .feature-image {
+            flex: 1;
+            min-width: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .feature-image:hover img {
+            transform: scale(1.03);
+        }
+        .feature-content h3 {
+            font-size: 2em;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        .feature-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        .feature-content ul li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--light-grey);
+            font-size: 1em;
+        }
+        .feature-content ul li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        .feature-content .tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-formations">
+                            <a href="cours-catalogue.html" class="nav-link">Nos Formations</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li class="first leaf"><a href="cours-catalogue.html#niveaux">Anglais Général (A1 - C2)</a></li>
+                                <li class="leaf"><a href="cours-catalogue.html#tests">Préparation TOEFL & IELTS</a></li>
+                                <li class="last leaf"><a href="cours-catalogue.html#coaching">Coaching Professionnel</a></li> 
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html">Aptis</a></li>
+                                <li class="leaf"><a href="other-english-exams.html">Autres Examens d'Anglais</a></li>
+                                <li class="leaf"><a href="international-exams-services.html">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="international-exams-services.html">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="services-pro.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="services-pro.html#entretien" class="active-subpage">Préparation aux Entretiens</a></li>
+                                <li><a href="services-pro.html#cv">Aide Rédaction CV/Lettre</a></li>
+                                <li><a href="services-pro.html#universites">Conseil Universitaire</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#contact-section" class="btn btn-secondary">
+                    <i class='bx bxs-paper-plane' style="margin-right: 5px;"></i> Demander un Service
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-main" style="text-align: center;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Devenez Compétitif sur le Marché International</h1>
+                    <p class="lead">Nos services d'accompagnement professionnel et académique sont conçus pour vous donner l'avantage sur les candidatures mondiales : décrochez l'emploi ou l'admission de vos rêves.</p>
+                    <a href="#entretien" class="btn btn-large btn-secondary" style="margin-right: 15px;">
+                        <i class="fas fa-briefcase" style="margin-right: 8px;"></i> Services Carrière
+                    </a>
+                    <a href="#universites" class="btn btn-large btn-primary">
+                        <i class="fas fa-university" style="margin-right: 8px;"></i> Conseil Universitaire
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding" style="padding-bottom: 0;">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Nos 3 Piliers pour votre Succès</h2>
+                </header>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-user-check"></i>
+                        <h3>Préparation aux Entretiens</h3>
+                        <p>Maîtrisez les techniques de réponse et le vocabulaire essentiel pour les entretiens d'embauche ou de visa.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-pen-fancy"></i>
+                        <h3>Rédaction Professionnelle</h3>
+                        <p>Bénéficiez de l'aide de nos experts pour des CV et Lettres de Motivation impeccables en anglais ou français.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Conseil Universitaire</h3>
+                        <p>Un accompagnement pas à pas pour choisir votre université et réussir votre dossier de candidature à l'étranger.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="entretien" class="section-padding bg-light-grey">
+            <div class="container">
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <span class="tag">Boostez votre Confiance</span>
+                        <h3>Préparation Personnalisée aux Entretiens</h3>
+                        <p>Ne vous contentez pas de traduire vos réponses. Nous vous aidons à penser et à communiquer avec la clarté et la structure que les recruteurs internationaux attendent.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Coaching intensif en face-à-face ou virtuel.</li>
+                            <li><i class="fas fa-check-circle"></i> Simulations vidéo enregistrées pour analyse.</li>
+                            <li><i class="fas fa-check-circle"></i> Préparation aux questions de comportement (STAR method).</li>
+                            <li><i class="fas fa-check-circle"></i> Focus sur la prononciation et la fluidité.</li>
+                        </ul>
+                        <a href="contact.html?service=Interview-Prep" class="btn btn-primary btn-large" style="margin-top: 20px;">
+                            Planifier une Séance Test
+                        </a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="images/image11.png" alt="Préparation aux entretiens d'embauche"> 
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cv" class="section-padding">
+            <div class="container">
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <span class="tag">Première Impression Parfaite</span>
+                        <h3>Aide à la Rédaction de CV et Lettre de Motivation</h3>
+                        <p>Un document mal formaté ou mal traduit peut ruiner une candidature. Nos experts garantissent la conformité avec les attentes des marchés (CV américain, format européen, etc.).</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Traduction et relecture par des natifs spécialisés en RH.</li>
+                            <li><i class="fas fa-check-circle"></i> Optimisation des mots-clés pour les systèmes ATS.</li>
+                            <li><i class="fas fa-check-circle"></i> Création de lettres de motivation percutantes et adaptées.</li>
+                            <li><i class="fas fa-check-circle"></i> Relecture pour les candidatures de bourses d'études.</li>
+                        </ul>
+                        <a href="contact.html?service=CV-Redaction" class="btn btn-primary btn-large" style="margin-top: 20px;">
+                            Soumettre mes Documents
+                        </a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="images/image9.png" alt="Aide à la rédaction de CV et Lettre de motivation"> 
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="universites" class="section-padding bg-light-grey">
+            <div class="container">
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <span class="tag">Étudiez à l'Étranger</span>
+                        <h3>Conseil pour les Admissions Universitaires Internationales</h3>
+                        <p>Le processus d'admission est complexe. Notre équipe simplifie chaque étape, maximisant vos chances d'être accepté dans l'université de votre choix.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Orientation personnalisée sur les filières et pays.</li>
+                            <li><i class="fas fa-check-circle"></i> Aide à la rédaction des Personal Essays / Statement of Purpose.</li>
+                            <li><i class="fas fa-check-circle"></i> Suivi des délais de dépôt et des exigences spécifiques (TOEFL/IELTS).</li>
+                            <li><i class="fas fa-check-circle"></i> Préparation aux entretiens d'admission si requis.</li>
+                        </ul>
+                        <a href="contact.html?service=University-Consulting" class="btn btn-primary btn-large" style="margin-top: 20px;">
+                            Commencer le Conseil
+                        </a>
+                    </div>
+                    <div class="feature-image">
+                        <img src="images/image10.png" alt="Conseil universitaire pour études à l'étranger"> 
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact-section" class="section-padding" style="background-color: var(--primary-color); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Prêt à franchir le prochain palier ?</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Contactez-nous aujourd'hui pour une évaluation de vos besoins et un plan de réussite personnalisé.</p>
+                <a href="contact.html" class="btn btn-large btn-secondary" style="margin-top: 25px;">
+                    <i class="fas fa-comments" style="margin-right: 10px;"></i> Contactez-nous Maintenant
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Services d'Accompagnement Pro.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Script pour le défilement fluide vers les ancres du menu
+            document.querySelectorAll('.scroll-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

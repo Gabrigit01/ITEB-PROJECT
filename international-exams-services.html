@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services d'Examens Scolaires et Professionnels Internationaux | ITEB AFRICA</title>
+    <meta name="description" content="ITEB Africa est un centre agréé pour l'administration d'examens scolaires internationaux (IGCSE, A-Levels) et de certifications professionnelles mondiales.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Exam Rose) */
+        /* ========================================= */
+        :root {
+            --primary-color: #e83e8c; /* Rose - Thème Examens */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            /* Couleurs de Thèmes pour la Navigation (Réutilisées) */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1;
+            --color-resources: #00bcd4;
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #d12e79; border-color: #d12e79; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Standardisé)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        .nav-item-learning .nav-link { border-color: var(--color-learning); }
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); }
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 280px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style Actif pour la Navigation Examen */
+        .nav-item-exam .nav-link { border-bottom: 3px solid var(--color-exam); } 
+        /* Marquer l'élément 'Services Internationaux' */
+        .nav-dropdown a.active-subpage { font-weight: 700; background-color: var(--light-grey); }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES              */
+        /* ================================================= */
+        .hero-subpage { 
+            padding-top: 50px; 
+            padding-bottom: 50px; 
+            background-color: var(--primary-color); /* Rose */
+            color: var(--white-color); 
+            text-align: center;
+        }
+        .hero-subpage h1 { 
+            font-size: 2.8em; 
+            line-height: 1.1; 
+            font-weight: 800;
+            color: var(--white-color); 
+        }
+        .hero-subpage .subtitle { 
+            font-size: 1.2em; 
+            color: rgba(255, 255, 255, 0.9); 
+            max-width: 800px; 
+            margin: 0 auto 25px auto; 
+        }
+        
+        /* --- Cartes de Services --- */
+        .service-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--primary-color);
+        }
+        .service-card i {
+            font-size: 3em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 1.5em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        .service-card ul li {
+            padding: 5px 0;
+            border-bottom: 1px dashed var(--light-grey);
+            font-size: 0.95em;
+        }
+        .service-card ul li i {
+            font-size: 1em;
+            color: var(--color-learning); /* Vert pour OK/check */
+            margin-right: 10px;
+            display: inline;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-learning">
+                            <a href="adults.html" class="nav-link">Learn English</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li><a href="adults.html">Adultes & Étudiants</a></li>
+                                <li><a href="kids-teens.html">Enfants & Adolescents</a></li>
+                                <li><a href="learn-online.html">Cours en Ligne</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html">Aptis</a></li>
+                                <li class="leaf"><a href="other-english-exams.html">Autres Examens d'Anglais</a></li>
+                                <li class="leaf"><a href="international-exams-services.html" class="active-subpage">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="international-exams-services.html">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="corporate-solutions.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="corporate-solutions.html">Solutions Entreprises</a></li>
+                                <li><a href="teachers-resources.html">Ressources Enseignants</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#contact-section" class="btn btn-secondary">
+                    <i class='bx bxs-calendar-check' style="margin-right: 5px;"></i> Contact Services
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Administration d'Examens Internationaux et Mondiaux</h1>
+                    <p class="subtitle">Nous facilitons l'accès aux certifications scolaires (Cambridge IGCSE, A-Levels) et gérons vos besoins d'examens professionnels sur demande.</p>
+                    <a href="#services-grid" class="btn btn-secondary btn-large btn-cta">
+                        <i class="fas fa-university" style="margin-right: 8px;"></i> Voir les Services Scolaires
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services-grid" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Deux Piliers de Services d'Examens Internationaux</h2>
+                    <p>ITEB Africa est votre partenaire de confiance pour des examens sécurisés et conformes aux standards mondiaux.</p>
+                </header>
+                
+                <div class="service-card-grid">
+                    
+                    <div class="service-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>Certifications Écoles Internationales</h3>
+                        <p>Nous administrons des examens de renommée mondiale pour les étudiants des écoles internationales et pour les candidats privés :</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> **Cambridge International:** IGCSE, O-Level, International AS & A-Level.</li>
+                            <li><i class="fas fa-check-circle"></i> **Autres Systèmes:** Contactez-nous pour les Baccalauréats internationaux (IB).</li>
+                            <li><i class="fas fa-check-circle"></i> **Candidats Privés:** Possibilité de passer ces examens sans être inscrit dans une école agréée.</li>
+                        </ul>
+                        <a href="contact.html?exam=Cambridge-School-Exams" class="btn btn-primary btn-sm" style="margin-top: 15px;">
+                            <i class="fas fa-file-signature" style="margin-right: 5px;"></i> Inscription et Dates
+                        </a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Services d'Examens Mondiaux</h3>
+                        <p>Nous offrons des solutions d'examen sur mesure pour des organisations et institutions internationales :</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> **Certifications Professionnelles:** Administration de tests pour des organismes professionnels (e.g., comptabilité, finance, médecine).</li>
+                            <li><i class="fas fa-check-circle"></i> **Tests pour l'Immigration:** Gestion des examens requis pour certains visas ou citoyennetés.</li>
+                            <li><i class="fas fa-check-circle"></i> **Examens Universitaires à Distance:** Supervision d'examens pour des universités étrangères (proctoring).</li>
+                        </ul>
+                        <a href="corporate-solutions.html?service=Global-Exam-Services" class="btn btn-primary btn-sm" style="margin-top: 15px;">
+                            <i class="fas fa-handshake" style="margin-right: 5px;"></i> Partenariat & Devis
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="our-advantage" class="section-padding bg-light-grey">
+            <div class="container" style="max-width: 900px;">
+                <header class="section-header">
+                    <h2>Pourquoi Choisir ITEB pour l'Administration de Vos Examens ?</h2>
+                </header>
+                
+                <div style="display: flex; gap: 30px; text-align: left; align-items: flex-start;">
+                    <p style="flex: 1;"><i class="fas fa-lock" style="color: var(--primary-color); margin-right: 10px;"></i> **Sécurité Maximale :** Nos installations respectent les normes de sécurité les plus strictes requises par les organismes d'examen internationaux.</p>
+                    <p style="flex: 1;"><i class="fas fa-users-cog" style="color: var(--primary-color); margin-right: 10px;"></i> **Logistique Experte :** Notre équipe est formée pour gérer l'intégralité du processus, de l'inscription à la transmission des résultats.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact-section" class="section-padding" style="background-color: var(--primary-color); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Besoin d'Administrer un Examen Spécifique ?</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Si vous êtes une institution ou un candidat privé, contactez notre équipe pour discuter de vos besoins d'examen.</p>
+                <a href="contact.html?topic=International-Exams" class="btn btn-large btn-secondary" style="margin-top: 25px;">
+                    <i class="fas fa-headset" style="margin-right: 10px;"></i> Parler à un Expert
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Services d'Examens Internationaux.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

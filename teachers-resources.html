@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ressources et Partenariats pour Enseignants d'Anglais - ITEB AFRICA</title>
+    <meta name="description" content="Outils pédagogiques, formations certifiantes (CELTA, TEFL) et opportunités de partenariat pour les professeurs d'anglais en Afrique.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Enseignants) */
+        /* ========================================= */
+        :root {
+            --primary-color: #28a745; /* Vert Pédagogie/Croissance */
+            --secondary-color: #fd7e14; /* Orange Formation */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            /* Couleurs de compétences inchangées */
+            --color-vocab: #ffc107; 
+            --color-grammar: #28aa45; 
+            --color-listening: #17a2b8; 
+            --color-reading: #fd7e14; 
+            --color-speaking: #6f42c1; 
+            --color-exam: #e83e8c; 
+            --color-use-english: #20c997; 
+            --color-certifications: #00bcd4;
+            --success-color: #28a745; 
+            --info-color: #17a2b8;
+        }
+        
+        /* Reset */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden; 
+            padding-top: var(--header-height); 
+        }
+
+        /* Base pour les liens et conteneurs */
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #1e7e34; border-color: #1e7e34; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #e66c0d; border-color: #e66c0d; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (NAVBAR)                */
+        /* (Inchangé)                                        */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--light-grey); 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-moi { display: flex; align-items: center; height: 100%; }
+        .nav-moi .btn { padding: 6px 15px; font-size: 0.9em; background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; overflow: visible; }
+        .nav-item { position: relative; flex-shrink: 0; z-index: 960; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 500; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); color: var(--primary-color); }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        .theme-vocab .nav-link:hover { border-color: var(--color-vocab); }
+        .theme-grammar .nav-link:hover { border-color: var(--color-grammar); }
+        .theme-listening .nav-link:hover { border-color: var(--color-listening); }
+        .theme-reading .nav-link:hover { border-color: var(--color-reading); }
+        .theme-speaking .nav-link:hover { border-color: var(--color-speaking); }
+        .theme-exam .nav-link:hover { border-color: var(--color-exam); }
+        .theme-use-english .nav-link:hover { border-color: var(--color-use-english); }
+        .theme-certifications .nav-link:hover { border-color: var(--color-certifications); }
+        
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES                */
+        /* (MISES À JOUR POUR LA PAGE "ENSEIGNANTS")         */
+        /* ================================================= */
+        .hero-subpage { padding-top: 50px; padding-bottom: 50px; background-color: var(--dark-blue); color: var(--white-color); text-align: center; }
+        .hero-subpage h1 { font-size: 2.8em; line-height: 1.1; font-weight: 800; }
+        .hero-subpage .subtitle { font-size: 1.2em; color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto 25px auto; }
+        
+        /* --- Grille de Ressources/Partenariats --- */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .resource-item {
+            padding: 30px;
+            border-radius: 8px;
+            background-color: var(--white-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-bottom: 5px solid var(--primary-color);
+            text-align: center;
+        }
+        .resource-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .resource-item i {
+            font-size: 3.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .resource-item h3 {
+            font-size: 1.4em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        /* --- Section Accréditations (Certifications) --- */
+        .accreditation-section {
+            background-color: var(--light-grey);
+            padding: 50px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .accreditation-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .accreditation-icons div {
+            flex: 0 0 auto;
+        }
+        .accreditation-icons i {
+            font-size: 4em;
+            color: var(--info-color);
+            margin-bottom: 5px;
+        }
+        .accreditation-icons p {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        /* --- CTA Partenariat --- */
+        .cta-partner {
+            background-color: var(--primary-color);
+            padding: 50px;
+            border-radius: 10px;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--white-color);
+        }
+        .cta-partner h2 {
+            color: var(--white-color);
+            margin-bottom: 15px;
+        }
+        .cta-partner .btn {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .cta-partner .btn:hover {
+            background-color: #e66c0d;
+            border-color: #e66c0d;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation des ressources d'anglais">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown theme-exam">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Apprendre</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="adults.html">Anglais Général</a></li>
+                                <li><a href="corporate-solutions.html">Anglais Pro</a></li>
+                                <li><a href="kids-teens.html">Jeunesse</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item theme-grammar">
+                            <a href="teachers-resources.html" class="nav-link" style="border-color: var(--primary-color);">ENSEIGNANTS</a>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-use-english">
+                            <a href="study-in-uk.html" class="nav-link">Carrière & Études</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="study-in-uk.html">Étudier au UK</a></li>
+                                <li><a href="certification-centers.html">Passer des Examens</a></li>
+                            </ul>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#cta-partner" class="btn">
+                    <i class='bx bxs-user-circle' style="margin-right: 5px;"></i> ESPACE ENSEIGNANT
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Ressources pour l'Excellence Pédagogique</h1>
+                    <p class="subtitle">ITÈB AFRICA soutient les professeurs d'anglais avec des outils, des formations et des opportunités de collaboration pour faire progresser l'enseignement de l'anglais sur le continent.</p>
+                    <a href="#pedagogic-tools" class="btn btn-secondary btn-large btn-cta">Accéder aux Outils Pédagogiques</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="pedagogic-tools" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Nos Catégories de Soutien pour les Professeurs</h2>
+                </header>
+                
+                <div class="resource-grid">
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Accréditations & Certifications</h3>
+                        <p>Informations sur les certifications clés (CELTA, TEFL, TKT) pour valider et améliorer vos compétences d'enseignement de l'anglais langue étrangère.</p>
+                        <a href="#" class="btn btn-primary btn-small" style="margin-top: 15px;">Détails CELTA/TEFL</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Matériel de Cours et Fiches</h3>
+                        <p>Accès à des plans de cours thématiques, des fiches d'exercices de grammaire avancée et des activités ludiques pour les jeunes apprenants.</p>
+                        <a href="learner-websites.html" class="btn btn-primary btn-small" style="margin-top: 15px;">Voir les Ressources Gratuites</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Devenez Formateur ITEB</h3>
+                        <p>Rejoignez notre réseau de formateurs qualifiés. Opportunités de travail à temps partiel ou à temps plein, en ligne ou dans nos centres partenaires.</p>
+                        <a href="#cta-partner" class="btn btn-primary btn-small" style="margin-top: 15px;">Postuler Aujourd'hui</a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="accreditations" class="section-padding bg-light-grey">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Les Certifications Essentielles pour Enseigner l'Anglais</h2>
+                </header>
+                
+                <div class="accreditation-section">
+                    <p style="font-size: 1.1em; color: var(--dark-blue); margin-bottom: 20px;">Améliorez votre CV et votre méthodologie avec ces qualifications reconnues mondialement :</p>
+                    
+                    <div class="accreditation-icons">
+                        <div>
+                            <i class="fas fa-graduation-cap"></i>
+                            <p>CELTA (Cambridge)</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-globe"></i>
+                            <p>TEFL / TESOL</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-pencil-alt"></i>
+                            <p>TKT (Teaching Knowledge Test)</p>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn btn-secondary btn-large" style="margin-top: 30px;">
+                        Demander des Informations sur les Formations <i class="fas fa-comments"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cta-partner" class="section-padding-small">
+            <div class="container">
+                <div class="cta-partner">
+                    <h2>Partenariat ITEB AFRICA : Élevez votre Carrière</h2>
+                    <p>Que vous soyez indépendant, professeur dans une école ou un centre, collaborons pour offrir la meilleure qualité d'enseignement à nos apprenants.</p>
+                    <a href="contact.html" class="btn btn-large" style="margin-top: 20px;">
+                        Contacter notre Équipe Partenariats <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer">
+        <div class="container">
+            <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Votre partenaire pour l'excellence linguistique.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright-text">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

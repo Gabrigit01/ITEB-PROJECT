@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centres de Certification d'Anglais Recommandés - ITEB AFRICA</title>
+    <meta name="description" content="Liste des centres d'examen agréés pour le TOEFL, IELTS, TOEIC et Cambridge, recommandés par ITEB AFRICA.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Certification) */
+        /* ========================================= */
+        :root {
+            --primary-color: #00bcd4; /* Bleu Cyan (Certifications) */
+            --secondary-color: #ff9800; /* Orange Accent */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            /* Couleurs de compétences inchangées */
+            --color-vocab: #ffc107; 
+            --color-grammar: #28aa45; 
+            --color-listening: #17a2b8; 
+            --color-reading: #fd7e14; 
+            --color-speaking: #6f42c1; 
+            --color-exam: #e83e8c; 
+            --color-use-english: #20c997; 
+            --color-certifications: #00bcd4;
+            --success-color: #4CAF50; 
+            --info-color: #17a2b8;
+        }
+        
+        /* Reset */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden; 
+            padding-top: var(--header-height); 
+        }
+
+        /* Base pour les liens et conteneurs */
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #0097a7; border-color: #0097a7; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (NAVBAR)                */
+        /* (Inchangé)                                        */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--light-grey); 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-moi { display: flex; align-items: center; height: 100%; }
+        .nav-moi .btn { padding: 6px 15px; font-size: 0.9em; background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; overflow: visible; }
+        .nav-item { position: relative; flex-shrink: 0; z-index: 960; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 500; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); color: var(--primary-color); }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        .theme-vocab .nav-link:hover { border-color: var(--color-vocab); }
+        .theme-grammar .nav-link:hover { border-color: var(--color-grammar); }
+        .theme-listening .nav-link:hover { border-color: var(--color-listening); }
+        .theme-reading .nav-link:hover { border-color: var(--color-reading); }
+        .theme-speaking .nav-link:hover { border-color: var(--color-speaking); }
+        .theme-exam .nav-link:hover { border-color: var(--color-exam); }
+        .theme-use-english .nav-link:hover { border-color: var(--color-use-english); }
+        .theme-certifications .nav-link:hover { border-color: var(--color-certifications); }
+        
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES                */
+        /* (MISES À JOUR POUR LA PAGE "CERTIFICATION")       */
+        /* ================================================= */
+        .hero-subpage { padding-top: 50px; padding-bottom: 50px; background-color: var(--dark-blue); color: var(--white-color); text-align: center; }
+        .hero-subpage h1 { font-size: 2.8em; line-height: 1.1; font-weight: 800; }
+        .hero-subpage .subtitle { font-size: 1.2em; color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto 25px auto; }
+        
+        /* --- Liste des Centres de Certification --- */
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .center-card {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+        .center-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .center-card h3 {
+            font-size: 1.6em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .center-card h3 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        .exam-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+        .exam-list li {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .exam-list li i {
+            margin-right: 8px;
+            color: var(--success-color);
+        }
+        .center-address {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--light-grey);
+        }
+        .center-address p {
+            font-size: 0.9em;
+            color: #666;
+            margin: 5px 0;
+        }
+        .center-address a {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        /* --- Contact pour Préparation --- */
+        .cta-prep {
+            background-color: var(--light-grey);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 60px;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+        }
+        .cta-prep h2 {
+            color: var(--dark-blue);
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation des ressources d'anglais">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown theme-exam">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Examens</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="adults.html">TOEFL / IELTS</a></li>
+                                <li><a href="corporate-solutions.html">TOEIC / Linguaskill</a></li>
+                                <li><a href="kids-teens.html">Cambridge Junior</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-certifications">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" style="border-color: var(--primary-color);">Centres</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#center-list">Centres Recommandés</a></li>
+                                <li><a href="#cta-prep">Préparation ITEB</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-listening">
+                            <a href="#" class="nav-link">Pratique</a>
+                            <ul class="nav-dropdown"><li><a href="learner-websites.html">Sites Recommandés</a></li></ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-use-english">
+                            <a href="study-in-uk.html" class="nav-link">Étudier à l'Étranger</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#cta-prep" class="btn">
+                    <i class='bx bxs-institution' style="margin-right: 5px;"></i> Préparation Certifications
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Centres d'Examen Agréés</h1>
+                    <p class="subtitle">Trouvez facilement un centre de certification fiable pour passer vos examens d'anglais internationalement reconnus (TOEFL, IELTS, Cambridge, TOEIC).</p>
+                    <a href="#center-list" class="btn btn-secondary btn-large btn-cta">Voir la Liste des Centres</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="center-list" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Nos Centres de Certification Partenaires en Afrique de l'Ouest</h2>
+                    <p class="section-subtitle">Ces centres sont recommandés pour leur professionnalisme, leur accréditation et la qualité de leur service.</p>
+                </header>
+                
+                <div class="certification-grid">
+                    
+                    <div class="center-card">
+                        <h3><i class="fas fa-university"></i> British Council (Cotonou)</h3>
+                        <p>Organisme officiel reconnu, idéal pour les examens IELTS et Cambridge English.</p>
+                        <ul class="exam-list">
+                            <li><i class="fas fa-check-circle"></i> IELTS Academic & General</li>
+                            <li><i class="fas fa-check-circle"></i> Cambridge English (FCE, CAE, CPE)</li>
+                            <li><i class="fas fa-check-circle"></i> Programme Young Learners</li>
+                        </ul>
+                        <div class="center-address">
+                            <p><strong>Adresse :</strong> Rue de l'Ambassade, Cotonou, Bénin</p>
+                            <a href="#" target="_blank">Consulter les dates d'examen <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="center-card">
+                        <h3><i class="fas fa-building"></i> ETS Test Center (Accra)</h3>
+                        <p>Centre spécialisé dans les certifications universitaires et professionnelles américaines.</p>
+                        <ul class="exam-list">
+                            <li><i class="fas fa-check-circle"></i> TOEFL iBT</li>
+                            <li><i class="fas fa-check-circle"></i> GRE General Test</li>
+                            <li><i class="fas fa-check-circle"></i> TOEIC (sur demande)</li>
+                        </ul>
+                        <div class="center-address">
+                            <p><strong>Adresse :</strong> 25 Kwame Nkrumah Ave, Accra, Ghana</p>
+                            <a href="#" target="_blank">S'inscrire au TOEFL <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="center-card">
+                        <h3><i class="fas fa-globe"></i> ITEB Certification Partner (Abidjan)</h3>
+                        <p>Partenaire local offrant des sessions régulières de certifications rapides pour les entreprises et les CV.</p>
+                        <ul class="exam-list">
+                            <li><i class="fas fa-check-circle"></i> TOEIC Listening & Reading</li>
+                            <li><i class="fas fa-check-circle"></i> Linguaskill Business</li>
+                            <li><i class="fas fa-check-circle"></i> TFI (Test de Français International)</li>
+                        </ul>
+                        <div class="center-address">
+                            <p><strong>Adresse :</strong> Quartier des Affaires, Abidjan, Côte d'Ivoire</p>
+                            <a href="#" target="_blank">Réserver une session <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="cta-prep" id="cta-prep">
+                    <h2>Ne laissez rien au hasard le jour de l'examen</h2>
+                    <p>Nos cours de préparation ciblée vous garantissent de maîtriser les techniques de passage et d'atteindre le score dont vous avez besoin. Contactez-nous pour un plan de révision.</p>
+                    <a href="contact.html" class="btn btn-primary btn-large" style="margin-top: 20px;">
+                        Planifier ma Préparation avec ITEB <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer">
+        <div class="container">
+            <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Votre partenaire pour l'excellence linguistique.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright-text">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sites Web Recommandés pour Apprendre l'Anglais - ITEB AFRICA</title>
+    <meta name="description" content="Une sélection de ressources web gratuites et fiables pour pratiquer le vocabulaire, la grammaire et les compétences d'écoute en anglais.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Ressources Cyan) */
+        /* ========================================= */
+        :root {
+            --primary-color: #00bcd4; /* Cyan/Turquoise - Thème Ressources */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            
+            /* Couleurs de Thèmes pour la Navigation (Standardisées) */
+            --color-learning: #28a745; /* Vert */
+            --color-exam: #e83e8c;     /* Rose */
+            --color-business: #6f42c1; /* Violet */
+            --color-resources: #00bcd4; /* Cyan (Utilisé comme primaire ici) */
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #0097a7; border-color: #0097a7; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Standardisé)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        .nav-item-learning .nav-link { border-color: var(--color-learning); }
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); } /* Cyan pour la Nav Ressources */
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style ACTIF pour cette page (Ressources) */
+        .nav-item-resources .nav-link.active-page {
+            border-bottom: 3px solid var(--color-resources); /* Cyan */
+            background-color: var(--light-grey);
+        }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES "RESSOURCES"    */
+        /* ================================================= */
+        .hero-subpage { 
+            padding-top: 50px; 
+            padding-bottom: 50px; 
+            background-color: var(--primary-color); /* Cyan */
+            color: var(--white-color); 
+            text-align: center;
+        }
+        .hero-subpage h1 { 
+            font-size: 2.8em; 
+            line-height: 1.1; 
+            font-weight: 800;
+            color: var(--white-color); 
+        }
+        .hero-subpage .subtitle { 
+            font-size: 1.2em; 
+            color: rgba(255, 255, 255, 0.9); 
+            max-width: 800px; 
+            margin: 0 auto 25px auto; 
+        }
+
+        /* --- Liste de Ressources (Styles conservés et consolidés) --- */
+        .resource-category { margin-bottom: 50px; }
+        .resource-category h3 { 
+            font-size: 1.8em; 
+            color: var(--dark-blue); 
+            margin-bottom: 25px; 
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+        }
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .resource-card {
+            background-color: var(--white-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color); /* Cyan */
+        }
+        .resource-card:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        .resource-card h4 {
+            font-size: 1.4em;
+            color: var(--dark-blue);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .resource-card p {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .resource-card .link-external {
+            color: var(--secondary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        .resource-card .link-external i {
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-learning">
+                            <a href="adults.html" class="nav-link">Learn English</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li><a href="adults.html">Adultes & Étudiants</a></li>
+                                <li><a href="kids-teens.html">Enfants & Adolescents</a></li>
+                                <li><a href="learn-online.html">Cours en Ligne</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li><a href="aptis.html">Aptis</a></li>
+                                <li><a href="exam.html">TOEFL / IELTS</a></li>
+                                <li><a href="certification-centers.html">Centres d'examen</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="corporate-solutions.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="corporate-solutions.html">Solutions Entreprises</a></li>
+                                <li><a href="teachers-resources.html">Ressources Enseignants</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link active-page">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class='bx bxs-book-bookmark' style="margin-right: 5px;"></i> Contact
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Ressources Web pour Apprendre l'Anglais</h1>
+                    <p class="subtitle">ITÈB AFRICA a sélectionné pour vous les meilleurs sites et outils gratuits pour compléter votre formation et pratiquer l'anglais à votre rythme.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ressources-list" class="section-padding bg-light-grey">
+            <div class="container">
+                
+                <div class="resource-category">
+                    <h3><i class="fas fa-book-open"></i> Grammaire et Vocabulaire</h3>
+                    <div class="resource-grid">
+                        
+                        <div class="resource-card">
+                            <h4>BBC Learning English</h4>
+                            <p>Des leçons de grammaire claires et des articles d'actualité simplifiés. Excellent pour la pratique quotidienne.</p>
+                            <a href="https://www.bbc.co.uk/learningenglish" target="_blank" class="link-external">
+                                Visiter le site <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <h4>English Grammar 101</h4>
+                            <p>Ressource complète et gratuite pour réviser toutes les règles de grammaire, du niveau débutant à avancé.</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Visiter le site <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <h4>Quizlet</h4>
+                            <p>Outil de cartes flash (flashcards) idéal pour mémoriser rapidement le vocabulaire thématique (Business, voyage, etc.).</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Visiter le site <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="resource-category">
+                    <h3><i class="fas fa-headphones-alt"></i> Écoute et Prononciation</h3>
+                    <div class="resource-grid">
+                        
+                        <div class="resource-card">
+                            <h4>VOA Learning English</h4>
+                            <p>Nouvelles mondiales en anglais simple et lent. Parfait pour améliorer la compréhension orale.</p>
+                            <a href="https://learningenglish.voanews.com/" target="_blank" class="link-external">
+                                Écouter les News <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <h4>Ted Talks (avec sous-titres)</h4>
+                            <p>Des conférences inspirantes pour pratiquer l'anglais authentique et professionnel. Activez les sous-titres pour l'aide.</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Voir les Talks <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <h4>Pronunciation Tool (Cambridge)</h4>
+                            <p>Outil interactif pour vérifier la prononciation des mots en anglais britannique (UK) et américain (US).</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Tester la Prononciation <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="resource-category">
+                    <h3><i class="fas fa-certificate"></i> Examens et Certifications</h3>
+                    <div class="resource-grid">
+                        
+                        <div class="resource-card">
+                            <h4>Cambridge English Official</h4>
+                            <p>Tests de pratique et informations détaillées sur tous les examens (KET, PET, FCE, CAE, CPE, Linguaskill).</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Préparation Cambridge <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <h4>TOEFL / IELTS Practice</h4>
+                            <p>Ressources et exemples d'exercices pour se familiariser avec le format et le temps imparti de ces examens universitaires.</p>
+                            <a href="#" target="_blank" class="link-external">
+                                Pratique d'Examen <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-footer" class="section-padding" style="background-color: var(--dark-blue); color: var(--white-color); text-align: center; padding: 40px 0;">
+            <div class="container">
+                <h2>Prêt à appliquer ces connaissances ?</h2>
+                <p>Démarrez un programme de cours structuré avec nos experts certifiés pour une progression garantie.</p>
+                <a href="adults.html" class="btn btn-secondary btn-large" style="margin-top: 20px;">
+                    Voir nos Cours ITEB <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Votre partenaire pour l'excellence linguistique.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

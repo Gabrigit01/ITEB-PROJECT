@@ -1,0 +1,51 @@
+iteb image
+
+
+---
+
+**Images à insérer :**
+* **`image2.png`** : Pour Anglais Général.
+* **`image3.png`** : Pour Préparation Certifications.
+* **`image4.png`** : Pour Coaching Professionnel.
+
+Êtes-vous prêt pour la **Partie 4/7** ? Nous allons créer une section mettant en évidence notre avantage concurrentiel : le contenu exclusif et la méthodologie.
+
+
+
+                
+        ```
+
+---
+
+**Images à insérer pour cette partie :**
+
+* **`image5.png`** : Pour le bloc sur la Formation Personnalisée.
+* **`image6.png`** : Pour le bloc sur la Certification.
+
+Êtes-vous prêt pour la **Partie 5/7** ? Nous allons créer la section **Témoignages et Actualités** (inspirée du blog/insights du British Council).
+
+
+        
+        ```
+
+---
+
+**Images à insérer pour cette partie :**
+
+* **`image7.png`** : Pour le premier article d'actualité.
+* **`image8.png`** : Pour le deuxième article d'actualité.
+
+Êtes-vous prêt pour la **Partie 6/7** ? Nous allons créer le **Formulaire de Contact rapide** et la section **Partenaires/Localisation**.
+
+```
+
+---
+
+**Images à insérer pour cette partie :**
+
+* **`placeholder_map.png`** : Pour la section de localisation.
+* **`logo_ielts_placeholder.png`**, **`logo_toefl_placeholder.png`**, **`logo_university_placeholder.png`** : Pour simuler les logos des partenaires.
+
+Nous avons terminé la zone de contenu principal. Il ne reste plus que la dernière partie, le pied de page, pour fermer correctement la structure HTML.
+
+Êtes-vous prêt pour la **Partie 7/7 : Le Footer et Scripts de Fermeture** ?

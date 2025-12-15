@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion et Inscription | Espace Membre ITEB AFRICA</title>
+    <meta name="description" content="Connectez-vous à votre espace membre ITEB Africa pour accéder à vos cours, résultats d'examens et ressources personnalisées.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs du Site) */
+        /* ========================================= */
+        :root {
+            --primary-color: #0b1a3d; /* Bleu Foncé - Couleur principale */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --border-radius: 12px;
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: var(--font-primary); 
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background: linear-gradient(135deg, var(--primary-color) 0%, #152c60 100%); /* Fond dégradé */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+
+        /* ================================================= */
+        /* 2. STYLES DU CONTENEUR AUTH (Card Moderne)        */
+        /* ================================================= */
+        .auth-wrapper {
+            width: 100%;
+            max-width: 480px;
+        }
+        .auth-container {
+            width: 100%;
+            padding: 40px;
+            background-color: var(--white-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .auth-logo {
+            margin-bottom: 25px;
+        }
+        .auth-logo img {
+            height: 45px;
+        }
+        .auth-header h2 {
+            font-size: 2.2em;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .auth-header p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* --- Formulaires et Champs --- */
+        .auth-form input {
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: var(--light-grey);
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        .auth-form input:focus {
+            border-color: var(--secondary-color);
+            background-color: var(--white-color);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+            outline: none;
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .auth-form button:hover {
+            background-color: #081229;
+            transform: translateY(-1px);
+        }
+        
+        /* --- Liens Utilitaires --- */
+        .utility-links {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+        }
+
+        /* --- Toggle Form (JS) --- */
+        .auth-form-hidden {
+            display: none;
+        }
+        .auth-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.95em;
+        }
+        .auth-footer a {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            
+            <div class="auth-logo">
+                <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+            </div>
+            
+            <div id="login-form">
+                <header class="auth-header">
+                    <h2>Connexion à Votre Espace</h2>
+                    <p>Accédez à vos ressources et à votre progression.</p>
+                </header>
+                
+                <form class="auth-form" action="#" method="POST" onsubmit="handleAuthSubmit(event, 'connexion')">
+                    <input type="email" name="email" placeholder="Adresse email" required>
+                    <input type="password" name="password" placeholder="Mot de passe" required>
+                    
+                    <div class="utility-links">
+                        <label style="font-size: 0.9em;"><input type="checkbox" style="margin-right: 5px;"> Se souvenir de moi</label>
+                        <a href="#" style="color: var(--primary-color);">Mot de passe oublié ?</a>
+                    </div>
+                    
+                    <button type="submit">Se connecter</button>
+                </form>
+            </div>
+            
+            <div id="signup-form" class="auth-form-hidden">
+                 <header class="auth-header">
+                    <h2>Créez Votre Compte Gratuit</h2>
+                    <p>Inscrivez-vous en quelques secondes pour commencer.</p>
+                </header>
+
+                <form class="auth-form" action="#" method="POST" onsubmit="handleAuthSubmit(event, 'inscription')">
+                    <input type="text" name="name" placeholder="Nom et Prénom" required>
+                    <input type="email" name="email" placeholder="Adresse email" required>
+                    <input type="password" name="password" placeholder="Créer un mot de passe (min 6 caractères)" required>
+                    
+                    <p style="font-size: 0.8em; color: #888; margin-bottom: 25px; text-align: left;">
+                        En vous inscrivant, vous acceptez nos <a href="#" style="color: var(--primary-color); font-weight: 500;">Conditions Générales d'Utilisation</a>.
+                    </p>
+                    
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+            
+            <div class="auth-footer">
+                <span id="toggle-text">Vous n'avez pas de compte ?</span>
+                <a href="#" id="auth-toggle-link">S'inscrire</a>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        /**
+         * Simule la logique d'authentification et redirige vers la page d'accueil.
+         * NOTE: Dans un environnement réel, cette fonction contacterait un serveur.
+         */
+        function handleAuthSubmit(event, type) {
+            event.preventDefault(); // Empêche l'envoi classique du formulaire
+            
+            // Simuler un délai de traitement (pour un meilleur feedback utilisateur)
+            const submitButton = event.submitter;
+            const originalText = submitButton.textContent;
+            
+            submitButton.textContent = "Chargement...";
+            submitButton.disabled = true;
+
+            setTimeout(() => {
+                // Après la "vérification" côté serveur, simuler la réussite et la redirection
+                console.log(`Soumission de ${type} réussie. Redirection...`);
+                
+                // Récupère l'URL de la page d'accueil (index.html dans notre cas)
+                window.location.href = 'index.html'; 
+                
+                // Vous pouvez ajouter un message de succès avant la redirection si nécessaire.
+                // alert(`Connexion réussie ! Bienvenue.`);
+
+                // Rétablit l'état (normalement, ceci n'est jamais atteint en cas de redirection réussie)
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+
+            }, 1500); // Délai de 1.5 seconde
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const toggleLink = document.getElementById('auth-toggle-link');
+            const toggleText = document.getElementById('toggle-text');
+            
+            // Fonction pour basculer entre les formulaires
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                if (loginForm.classList.contains('auth-form-hidden')) {
+                    // Passage à la Connexion
+                    loginForm.classList.remove('auth-form-hidden');
+                    signupForm.classList.add('auth-form-hidden');
+                    
+                    toggleLink.textContent = "S'inscrire";
+                    toggleText.textContent = "Vous n'avez pas de compte ?";
+                } else {
+                    // Passage à l'Inscription
+                    loginForm.classList.add('auth-form-hidden');
+                    signupForm.classList.remove('auth-form-hidden');
+                    
+                    toggleLink.textContent = "Se connecter";
+                    toggleText.textContent = "Vous avez déjà un compte ?";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

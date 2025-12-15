@@ -1,0 +1,1136 @@
+/* ========================================= */
+/* 1. RàZ & Variables (Reset & Variables)    */
+/* ========================================= */
+:root {
+    /* Couleurs de base ITEB */
+    --primary-color: #007bff; /* Bleu ITEB pour CTA et éléments principaux */
+    --secondary-color: #f7a01d; /* Orange/Jaune pour accentuation */
+    --dark-blue: #0b1a3d; /* Bleu très foncé pour fond/texte fort */
+    --light-grey: #f4f7f9; /* Gris clair pour les sections alternées */
+    --text-color: #333;
+    --white-color: #fff;
+    
+    /* Typographie */
+    --font-primary: 'Poppins', sans-serif;
+    
+    /* Espacement */
+    --section-padding: 80px; /* Augmenté pour plus d'aération */
+    --header-height: 80px; /* Nouvelle variable pour le header */
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.homepage-iteb {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+/* Base pour les liens */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+    text-decoration: none; /* Pas de soulignement par défaut sur hover */
+}
+
+/* Conteneur de mise en page */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.section-padding {
+    padding: var(--section-padding) 0;
+}
+
+/* Accessibilité */
+.sr-only, .element-invisible {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ========================================= */
+/* 2. Composants (Buttons, Forms, Utility)   */
+/* ========================================= */
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, border-color 0.3s;
+    border: 2px solid transparent;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; 
+    border-color: #0056b3;
+    color: var(--white-color);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: #e4911a;
+    border-color: #e4911a;
+    color: var(--dark-blue);
+    transform: translateY(-1px);
+}
+
+.btn-large {
+    padding: 14px 30px;
+    font-size: 1.05em;
+}
+
+/* Typographie de section */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.4em;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    font-size: 1.1em;
+    color: #666;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Classes utilitaires */
+.bg-light-grey {
+    background-color: var(--light-grey);
+}
+
+.bg-dark-blue {
+    background-color: var(--dark-blue);
+}
+
+.white-text-section h2, .white-text-section p, .white-text-section a:not(.btn) {
+    color: var(--white-color);
+}
+
+.margin-top-30 {
+    margin-top: 30px;
+}
+.text-center {
+    text-align: center;
+}
+
+/* ========================================= */
+/* 3. Header & Navigation (Refonte)          */
+/* ========================================= */
+.main-header {
+    background-color: var(--white-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, height 0.3s ease;
+    height: var(--header-height);
+}
+
+.main-header.scrolled {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    height: 65px; /* Rétrecissement à 65px au scroll */
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+/* Logo */
+.logo a.bc-brand-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+.logo img {
+    margin-right: 10px;
+    height: 40px;
+    transition: height 0.3s ease;
+}
+
+.main-header.scrolled .logo img {
+    height: 30px;
+}
+
+/* Menu Toggle pour Mobile (initialement masqué en desktop) */
+.menu-toggle {
+    display: none; 
+    background: transparent;
+    border: none;
+    color: var(--dark-blue);
+    font-weight: 600;
+    font-size: 1.8em; /* Grosse icône */
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+}
+
+/* Navigation principale (Desktop) */
+.mega-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.bc-primary-nav {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.bc-primary-nav > li {
+    position: relative;
+}
+
+.bc-primary-nav > li > a {
+    display: block;
+    padding: 10px 0;
+    font-weight: 500;
+    color: var(--dark-blue);
+    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.bc-primary-nav > li > a:hover {
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+}
+
+/* Dropdown Menu (Mega Menu) - Desktop */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white-color);
+    list-style: none;
+    min-width: 240px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border-top: 3px solid var(--primary-color);
+    padding: 10px 0;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.bc-primary-nav > li:hover > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--light-grey);
+    color: var(--primary-color);
+}
+
+/* Barre de support (Recherche et Login) */
+.bc-navbar-support {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 15px;
+}
+
+.header-search-form {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.header-search-form input {
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+    font-size: 0.9em;
+    width: 150px;
+    background: transparent;
+}
+
+.btn-search-icon {
+    background-color: transparent;
+    border: none;
+    padding: 8px;
+    margin: 0 5px 0 0;
+    color: var(--dark-blue);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 45px;
+}
+.btn-search-icon:hover {
+    background-color: #e0e0e0;
+}
+
+#utility-sidebar {
+    display: none; 
+}
+/* --- Styles spécifiques du Bouton Login (Déjà dans la nav-bar) --- */
+
+.utility-login-btn .btn {
+    /* Réinitialisation ou remplacement des classes Bootstrap/génériques */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1; /* Assure un centrage vertical parfait du texte */
+}
+
+.utility-login-btn a {
+    /* Utilise la couleur secondaire/accent pour un contraste maximal */
+    background-color: var(--secondary-color); /* Orange/Jaune Vif */
+    color: var(--dark-blue); /* Texte lisible sur l'orange */
+    
+    /* Forme : Capsule (très moderne) */
+    padding: 10px 22px; 
+    border-radius: 50px; 
+    
+    /* Typographie */
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    
+    /* Effets de Transition et Ombre */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 140, 0, 0.3); /* Ombre de la couleur du bouton */
+    border: 2px solid transparent; /* Bordure transparente pour éviter le déplacement au hover */
+}
+
+/* Effet au survol : Plus sombre et légèrement soulevé */
+.utility-login-btn a:hover {
+    background-color: #e4911a; /* Orange légèrement plus foncé */
+    color: var(--dark-blue); 
+    /* Ajout d'une légère transformation pour un effet 3D */
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 15px rgba(255, 140, 0, 0.5);
+}
+
+/* Option : Si le bouton a besoin d'une icône (à ajouter dans le HTML : <i class='bx bx-user'></i>Login) */
+.utility-login-btn a i {
+    margin-right: 5px;
+    font-size: 1.1em;
+}
+
+
+/* ========================================= */
+/* 4. Sections de la Page d'Accueil          */
+/* ========================================= */
+/* --- Section Hero --- */
+.hero-section {
+    /* Ajoute un padding pour ne pas être caché par le header fixe */
+    padding-top: calc(var(--header-height) + 50px); 
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1.2; /* Donne plus de place au contenu */
+}
+
+.hero-content .eyebrow-text {
+    display: block;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-size: 3.8em;
+    line-height: 1.1;
+    color: var(--dark-blue);
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero-content h1 strong {
+    color: var(--secondary-color);
+    font-weight: inherit;
+}
+
+.hero-content .subtitle {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: #555;
+    max-width: 600px;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-image img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Stats Grid (Impact) - NOUVEAU CSS --- */
+
+.data-highlights-section {
+    background-color: var(--light-grey);
+    /* Le padding est géré par la classe .section-padding sur la <section> */
+}
+
+/* Le titre et sous-titre sont déjà gérés par .section-header */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-card {
+    background: var(--white-color);
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid transparent; /* Prépare la bordure colorée */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Styles pour la zone d'icône (remplace .bc-card-round-box) */
+.stat-card__icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2em;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    /* Valeurs par défaut (bleu principal) */
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.stat-card__content {
+    /* Maintient le centrage du contenu textuel */
+}
+
+.stat-card__number {
+    font-size: 2.5em; /* Met en évidence le chiffre */
+    font-weight: 800;
+    color: var(--dark-blue);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.stat-card__text {
+    font-weight: 500;
+    color: #555;
+    font-size: 1.05em;
+}
+
+
+/* --- Modifications de couleur par carte --- */
+
+/* Carte 1 : Bleu (Primaire) */
+.stat-card--blue { border-top-color: var(--primary-color); }
+/* Le .stat-card__icon prend la couleur par défaut (primary-color) */
+
+/* Carte 2 : Orange (Secondaire/Accent) */
+.stat-card--orange { border-top-color: var(--secondary-color); }
+.stat-card--orange .stat-card__icon {
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+}
+.stat-card--orange .stat-card__number {
+    color: var(--secondary-color); /* Met le chiffre en orange */
+}
+
+/* Carte 3 : Bleu foncé (Dark) */
+.stat-card--dark { border-top-color: var(--dark-blue); }
+.stat-card--dark .stat-card__icon {
+    background-color: var(--dark-blue);
+    color: var(--white-color);
+}
+.stat-card--dark .stat-card__number {
+    color: var(--dark-blue);
+}
+
+/* Couleurs spécifiques pour les cartes */
+.bc-card-highlight:nth-child(2) { border-color: var(--secondary-color); }
+.bc-card-highlight:nth-child(2) .bc-card-round-box {
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+}
+.bc-card-highlight:nth-child(3) { border-color: var(--dark-blue); }
+.bc-card-highlight:nth-child(3) .bc-card-round-box {
+    background-color: var(--dark-blue);
+    color: var(--white-color);
+}
+
+
+.bc-card-panel-text {
+    font-weight: 500;
+    color: #555;
+    font-size: 1.05em;
+    margin-top: 10px;
+}
+
+
+/* --- Services Grid --- */
+.three-column-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+
+.service-card {
+    background-color: var(--white-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bc-card-panel-media img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.service-card:hover .bc-card-panel-media img {
+    transform: scale(1.05);
+}
+
+.service-card .bc-card-panel-body {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card .eyebrow {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.service-card .bc-card-panel-title a {
+    color: var(--dark-blue);
+    font-size: 1.4em;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.service-card .bc-card-panel-title a:hover {
+    color: var(--primary-color);
+}
+
+.bc-card-panel-text {
+    margin-top: 10px;
+}
+
+.card-link-cta {
+    display: inline-block;
+    margin-top: auto; /* Pousse le lien vers le bas */
+    padding-top: 15px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.card-link-cta:hover {
+    color: var(--secondary-color);
+}
+
+
+/* --- Témoignages --- */
+.testimonials-slider-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    background-color: var(--light-grey);
+    border-left: 5px solid var(--primary-color);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.quote-text {
+    font-size: 1.05em;
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.quote-author {
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+.quote-author .author-name {
+    display: block;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 2px;
+}
+
+.quote-author .author-title {
+    font-size: 0.9em;
+    color: #777;
+}
+
+/* --- Actualités/Articles --- */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.article-card {
+    background-color: var(--white-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+.article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.article-card .bc-card-panel-media img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.article-card .bc-card-panel-body {
+    padding: 20px;
+}
+
+.article-card .bc-card-panel-title a {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+/* ========================================= */
+/* 5. Footer & Contact/CTA                   */
+/* ========================================= */
+/* --- Contact & CTA --- */
+.cta-contact-section {
+    background: linear-gradient(135deg, var(--dark-blue), #1c3c7e);
+    color: var(--white-color);
+}
+
+.contact-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.contact-info-block h2 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: var(--white-color);
+}
+.contact-info-block .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+    max-width: none;
+}
+
+.contact-details-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+.contact-details-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.05em;
+}
+.contact-details-list li a {
+    color: var(--secondary-color);
+}
+
+.contact-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 35px;
+    height: 35px;
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 15px;
+    font-size: 0.9em;
+}
+
+.social-links-container a {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    margin-right: 10px;
+    color: var(--white-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.social-links-container a:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--dark-blue);
+}
+
+
+/* Formulaire */
+.simple-contact-form {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.simple-contact-form h3 {
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: var(--font-primary);
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 10px;
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+}
+.btn-submit:hover {
+    background-color: #e4911a;
+}
+
+/* --- Localisation & Partenaires --- */
+.partner-and-map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.map-container {
+    color: var(--white-color);
+}
+.map-title, .partners-title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--secondary-color);
+    padding-left: 15px;
+}
+
+.map-placeholder img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+.partners-logo-container {
+    color: var(--white-color);
+}
+.partners-logo-container p {
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.logo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+.partner-logo img {
+    max-width: 100px;
+    height: auto;
+    filter: brightness(0) invert(1); /* Rendre les logos blancs sur fond bleu */
+    opacity: 0.8;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+.btn-outline:hover {
+    background-color: var(--secondary-color);
+    color: var(--dark-blue);
+}
+
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--dark-blue);
+    color: var(--white-color);
+    padding-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col h4 {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 10px;
+    font-weight: 600;
+}
+
+.footer-col.about-col .bc-brand-logo {
+    color: var(--white-color);
+    margin-bottom: 15px;
+}
+.footer-col.about-col p {
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-links-list {
+    list-style: none;
+}
+.footer-links-list li {
+    margin-bottom: 10px;
+}
+.footer-links-list a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s;
+}
+
+.footer-links-list a:hover {
+    color: var(--secondary-color);
+}
+
+.footer-social-links a {
+    display: inline-block;
+    margin-top: 15px;
+    margin-right: 15px;
+    color: var(--primary-color);
+    font-size: 1em;
+    font-weight: 600;
+}
+.footer-social-links a:hover {
+    color: var(--secondary-color);
+}
+
+.footer-bottom {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.copyright-text {
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================= */
+/* 6. Media Queries (Responsive Design)      */
+/* ========================================= */
+
+/* Tablet/Mobile (Max 992px) */
+@media (max-width: 992px) {
+    
+    /* Header/Nav */
+    .menu-toggle {
+        display: flex; /* Affiche l'icône burger */
+        align-items: center;
+        gap: 5px;
+    }
+    .bx-menu {
+        font-size: 1.2em; /* Réduit la taille de l'icône si on utilise boxicons */
+    }
+
+    /* Le mega-menu est masqué et transformé en menu mobile */
+    .mega-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        position: absolute;
+        top: var(--header-height); /* Commence juste sous le header */
+        left: 0;
+        width: 100%;
+        max-height: 0; 
+        overflow: hidden;
+        background-color: var(--white-color);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 0 15px;
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    }
+
+    /* État ouvert (sera géré par JS) */
+    .mega-menu.open {
+        max-height: 500px; /* Grande hauteur pour contenir tous les liens */
+        padding: 10px 15px;
+        overflow-y: auto;
+    }
+    
+    .bc-primary-nav {
+        flex-direction: column;
+        gap: 0;
+        border-top: 1px solid var(--light-grey);
+        padding-top: 10px;
+        width: 100%;
+    }
+    .bc-primary-nav > li {
+        border-bottom: 1px solid var(--light-grey);
+    }
+    .bc-primary-nav > li > a {
+        padding: 15px 0;
+        display: flex;
+        justify-content: space-between; /* Pour un éventuel chevron */
+    }
+    .bc-primary-nav > li > a:hover {
+        border-bottom-color: transparent;
+    }
+    
+    /* Dropdown mobile (caché par défaut, affiché par JS) */
+    .dropdown-menu {
+        position: static; 
+        box-shadow: none;
+        border: none;
+        padding: 5px 0 10px 10px;
+        background-color: var(--light-grey);
+        opacity: 1;
+        visibility: visible;
+        display: none; 
+        transform: none; 
+    }
+    .bc-primary-nav > li.active > .dropdown-menu {
+        display: block; /* Affiche le sous-menu via la classe .active (JS) */
+    }
+    .dropdown-menu li a {
+        padding-left: 20px;
+        font-size: 0.95em;
+    }
+    
+    .bc-navbar-support {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 15px 0 5px;
+        border-top: 1px solid var(--light-grey);
+    }
+    .header-search-form input {
+        width: 100px;
+    }
+    
+    /* Sections Layout */
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+    }
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+    .hero-image {
+        order: -1; 
+        margin-bottom: 30px;
+    }
+    .hero-cta-group {
+        justify-content: center;
+    }
+
+    .contact-grid-container {
+        grid-template-columns: 1fr;
+    }
+    .partner-and-map-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    .footer-col.about-col {
+        grid-column: 1 / 3;
+    }
+}
+
+/* Mobile (Max 600px) */
+@media (max-width: 600px) {
+    
+    /* Ajustement de la typo et du padding */
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+    .hero-content .subtitle {
+        font-size: 1.1em;
+    }
+    .section-header h2 {
+        font-size: 2em;
+    }
+    .section-padding {
+        padding: 50px 0;
+    }
+    
+    .hero-cta-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .stats-grid, .three-column-grid, .testimonials-slider-wrapper, .article-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+    .footer-col.about-col {
+        grid-column: 1;
+    }
+    .footer-col h4 {
+        border-left: none;
+        padding-left: 0;
+        text-align: center;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 5px;
+    }
+    .footer-links-list {
+        text-align: center;
+    }
+    .footer-social-links {
+        text-align: center;
+    }
+}
+
+/* Fixe le décalage pour le scroll-link avec header fixe */
+.scroll-link:before {
+    content: "";
+    display: block;
+    height: var(--header-height); 
+    margin-top: calc(0px - var(--header-height));
+    visibility: hidden;
+}
+
+/* Utilité pour le JS du menu */
+body.no-scroll {
+    overflow: hidden;
+}

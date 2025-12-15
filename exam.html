@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examens et Certifications d'Anglais Internationales | ITEB AFRICA</title>
+    <meta name="description" content="ITEB AFRICA est votre centre de préparation et d'information pour les tests IELTS, Aptis, TOEFL et autres certifications professionnelles et scolaires au Bénin.">
+    
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Examen) */
+        /* ========================================= */
+        :root {
+            --primary-color: #e83e8c; /* Rose Examen/Certification */
+            --secondary-color: #00bcd4; /* Bleu Cyan (Accent) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            /* Couleurs de thèmes */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1; 
+        }
+        
+        /* Reset et Base Styles (à remplacer par votre style.css réel) */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden; 
+            padding-top: var(--header-height); 
+        }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #b33070; border-color: #b33070; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #0097a7; border-color: #0097a7; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (À ADAPTER)             */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--light-grey); 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-moi { display: flex; align-items: center; height: 100%; }
+        .nav-moi .btn { padding: 6px 15px; font-size: 0.9em; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; overflow: visible; }
+        .nav-item { position: relative; flex-shrink: 0; z-index: 960; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 500; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); color: var(--primary-color); }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 280px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style spécifique pour la navigation principale (Examens) */
+        .nav-item-exam a { border-bottom: 3px solid var(--color-exam); }
+        .theme-learning .nav-link:hover { border-color: var(--color-learning); }
+        .theme-exam .nav-link:hover { border-color: var(--color-exam); }
+        .theme-business .nav-link:hover { border-color: var(--color-business); }
+
+        /* ================================================= */
+        /* 3. STYLES SPÉCIFIQUES AUX EXAMENS                 */
+        /* ================================================= */
+        .hero-subpage { padding-top: 50px; padding-bottom: 50px; background-color: var(--color-exam); color: var(--white-color); text-align: center; }
+        .hero-subpage h1 { font-size: 2.8em; line-height: 1.1; font-weight: 800; }
+        .hero-subpage .subtitle { font-size: 1.2em; color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto 25px auto; }
+        
+        /* --- Grille des Examens Majeurs (IELTS/Aptis) --- */
+        .major-exam-grid {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .exam-card {
+            flex: 1;
+            padding: 40px;
+            border-radius: 10px;
+            background-color: var(--white-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary-color);
+            text-align: center;
+        }
+        .exam-card h3 {
+            font-size: 1.6em;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        .exam-card .icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .exam-card .exam-description {
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .exam-card.ielts { border-top-color: #1e7e34; }
+        .exam-card.ielts .icon { color: #1e7e34; }
+
+
+        /* --- Sections Ancrées (Autres Examens / Services Mondiaux) --- */
+        .anchor-section {
+            background-color: var(--light-grey);
+            padding: 50px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--secondary-color);
+        }
+        .anchor-section h3 {
+            font-size: 1.8em;
+            color: var(--dark-blue);
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(232, 62, 140, 0.1);
+            padding-bottom: 10px;
+        }
+        .exam-list-detail {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+        .exam-list-detail li {
+            background: var(--white-color);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+        }
+        .exam-list-detail li strong {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.1em;
+            min-width: 100px;
+        }
+
+        @media (max-width: 900px) {
+            .major-exam-grid { flex-direction: column; }
+            .exam-list-detail { grid-template-columns: 1fr; }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation des cours et formations">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown theme-learning">
+                            <a href="learn-english.html" class="nav-link">Learn English</a>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-exam nav-item-exam">
+                            <a href="exam.html" class="nav-link dropdown-toggle" aria-expanded="true" aria-haspopup="true">Examens</a>
+                            <ul class="nav-dropdown">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank" title="">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html" title="">Aptis</a></li>
+                                <li class="leaf"><a href="exam.html#other-exams" title="">Autres Examens d'Anglais</a></li>
+                                <li class="leaf"><a href="international-schools.html">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="exam.html#global-exams-services">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-business">
+                            <a href="cours-catalogue.html" class="nav-link">Nos Formations</a>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-business">
+                            <a href="services-pro.html" class="nav-link">Services Pro</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#contact-section" class="btn btn-primary">
+                    <i class='bx bxs-calendar' style="margin-right: 5px;"></i> S'INSCRIRE À UN TEST
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Certifiez votre Niveau d'Anglais</h1>
+                    <p class="subtitle">Des tests internationalement reconnus pour vos études, votre carrière ou l'immigration. Préparation intensive et inscription facilitée.</p>
+                    <a href="#other-exams" class="btn btn-secondary btn-large btn-cta">Voir tous les tests</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="major-exams" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Nos Tests Phares</h2>
+                    <p class="section-subtitle">Les certifications les plus demandées par les universités et les employeurs du monde entier.</p>
+                </header>
+                
+                <div class="major-exam-grid">
+                    
+                    <div class="exam-card ielts">
+                        <div class="icon"><i class="fas fa-university"></i></div>
+                        <h3>IELTS (International)</h3>
+                        <p class="exam-description">L'examen d'anglais le plus populaire pour les études supérieures et l'immigration à l'étranger (Royaume-Uni, Canada, Australie, etc.).</p>
+                        <a href="cours-catalogue.html#tests" class="btn btn-primary">Préparation IELTS</a>
+                        <a href="https://takeielts.britishcouncil.org/" target="_blank" class="btn btn-secondary" style="margin-left: 10px;">Réserver mon test</a>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <div class="icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Aptis</h3>
+                        <p class="exam-description">Un test d'anglais modulaire et flexible, idéal pour l'évaluation des compétences en milieu professionnel ou pour des besoins académiques spécifiques. Délivrance rapide des résultats.</p>
+                        <a href="aptis.html" class="btn btn-primary">Découvrir Aptis</a>
+                    </div>
+                    
+                </div>
+
+                <div style="text-align: center; background: var(--light-grey); padding: 30px; border-radius: 8px;">
+                    <h3>Préparez-vous efficacement :</h3>
+                    <p>Accédez à nos cours intensifs pour maximiser votre score aux tests IELTS et TOEFL.</p>
+                    <a href="cours-catalogue.html#tests" class="btn btn-secondary btn-large" style="margin-top: 15px;">
+                        <i class="fas fa-star" style="margin-right: 5px;"></i> Voir les Préparations
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="other-exams" class="section-padding">
+            <div class="container">
+                <div class="anchor-section">
+                    <h3><i class="fas fa-clipboard-list" style="color: var(--secondary-color); margin-right: 15px;"></i> Autres Examens d'Anglais</h3>
+                    <p>En plus de l'IELTS et de l'Aptis, nous fournissons une préparation et une assistance pour d'autres tests reconnus internationalement :</p>
+                    
+                    <ul class="exam-list-detail" style="margin-top: 20px;">
+                        <li>
+                            <strong>TOEFL iBT</strong> 
+                            <span>Test essentiel pour les études en Amérique du Nord. Notre préparation couvre toutes les sections (Reading, Listening, Speaking, Writing).</span>
+                        </li>
+                        <li>
+                            <strong>TOEIC</strong> 
+                            <span>Test standard pour évaluer les compétences en anglais dans un environnement professionnel (Listening et Reading).</span>
+                        </li>
+                        <li>
+                            <strong>Cambridge English</strong> 
+                            <span>(PET, FCE, CAE, CPE) Certificats reconnus à vie. Nous proposons des cours alignés sur les exigences de ces examens.</span>
+                        </li>
+                        <li>
+                            <strong>BULATS (Linguaskill)</strong> 
+                            <span>Évaluation rapide et précise des compétences en Anglais des Affaires (Business English) pour les entreprises.</span>
+                        </li>
+                    </ul>
+                    <a href="cours-catalogue.html" class="btn btn-primary" style="margin-top: 30px;">
+                        Découvrir les préparations disponibles
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="global-exams-services" class="section-padding" style="padding-top: 0;">
+            <div class="container">
+                <div class="anchor-section" style="border-left-color: var(--color-business);">
+                    <h3><i class="fas fa-globe" style="color: var(--color-business); margin-right: 15px;"></i> Services d'Examens Mondiaux (Non-Anglais)</h3>
+                    <p>ITEB AFRICA va au-delà de l'anglais. Nous facilitons l'organisation d'examens et de certifications internationales pour d'autres domaines ou langues, en partenariat avec des organismes mondiaux :</p>
+                    
+                    <ul class="exam-list-detail" style="margin-top: 20px;">
+                        <li>
+                            <strong>Examens Professionnels</strong> 
+                            <span>Tests de certification IT (Cisco, Microsoft, etc.) et autres qualifications professionnelles standardisées.</span>
+                        </li>
+                        <li>
+                            <strong>Évaluation Universitaire</strong> 
+                            <span>Passation de tests d'admission universitaires requis pour des programmes spécifiques non anglophones.</span>
+                        </li>
+                        <li>
+                            <strong>Tests de Langue (Français/Espagnol)</strong> 
+                            <span>Aide à la préparation et inscription pour les tests DELF/DALF ou DELE (espagnol).</span>
+                        </li>
+                        <li>
+                            <strong>Partenariats Exclusifs</strong> 
+                            <span>Gestion logistique et administration pour les organismes internationaux souhaitant opérer des sessions de tests au Bénin.</span>
+                        </li>
+                    </ul>
+                    <a href="#contact-section" class="btn btn-secondary" style="margin-top: 30px;">
+                        Contacter le Service Partenariats
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact-section" class="section-padding" style="background-color: var(--dark-blue); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Prêt à Passer votre Examen ?</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Commencez votre parcours de certification en nous contactant pour les dates et les modalités d'inscription.</p>
+                <a href="contact.html" class="btn btn-primary btn-large" style="margin-top: 25px;">
+                    <i class="fas fa-envelope" style="margin-right: 10px;"></i> Prendre un Rendez-vous Conseil
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue); color: var(--white-color);">
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0;">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; 2025 ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anglais pour Enfants et Ados - ITEB AFRICA</title>
+    <meta name="description" content="Des cours d'anglais ludiques et efficaces pour les enfants et adolescents. Préparation aux examens scolaires et certifications Young Learners.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Reset & Variables)    */
+        /* ========================================= */
+        :root {
+            --primary-color: #3b9700; /* Vert pour la jeunesse */
+            --secondary-color: #ffb81c; /* Jaune/Orange vif */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --color-vocab: #ffc107; 
+            --color-grammar: #28aa45; 
+            --color-listening: #17a2b8; 
+            --color-reading: #fd7e14; 
+            --color-speaking: #6f42c1; 
+            --color-exam: #e83e8c; 
+            --color-use-english: #20c997; 
+            --color-certifications: #00bcd4;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+        }
+        
+        /* Reset */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            overflow-x: hidden; 
+            padding-top: var(--header-height); 
+        }
+
+        /* Base pour les liens et conteneurs */
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #317d00; border-color: #317d00; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--dark-blue); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #f0a811; border-color: #f0a811; }
+        .btn-success { background-color: var(--success-color); color: var(--white-color); border-color: var(--success-color); }
+        .btn-success:hover { background-color: #218838; border-color: #218838; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (NAVBAR)                */
+        /* (IDENTIQUE MAIS UTILISE LES NOUVELLES VARS)       */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--light-grey); 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-moi { display: flex; align-items: center; height: 100%; }
+        .nav-moi .btn { padding: 6px 15px; font-size: 0.9em; background-color: var(--secondary-color); color: var(--dark-blue); border-color: var(--secondary-color); }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; overflow: visible; }
+        .nav-item { position: relative; flex-shrink: 0; z-index: 960; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 500; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); color: var(--primary-color); }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        .theme-vocab .nav-link:hover { border-color: var(--color-vocab); }
+        .theme-grammar .nav-link:hover { border-color: var(--color-grammar); }
+        .theme-listening .nav-link:hover { border-color: var(--color-listening); }
+        .theme-reading .nav-link:hover { border-color: var(--color-reading); }
+        .theme-speaking .nav-link:hover { border-color: var(--color-speaking); }
+        .theme-exam .nav-link:hover { border-color: var(--color-exam); }
+        .theme-use-english .nav-link:hover { border-color: var(--color-use-english); }
+        .theme-certifications .nav-link:hover { border-color: var(--color-certifications); }
+        
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES (KIDS & TEENS) */
+        /* ================================================= */
+        .hero-subpage { padding-top: 50px; padding-bottom: 50px; background-color: var(--primary-color); /* Couleur verte */ color: var(--white-color); text-align: center; }
+        .hero-subpage h1 { font-size: 2.8em; line-height: 1.1; font-weight: 800; }
+        .hero-subpage .subtitle { font-size: 1.2em; color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto 25px auto; }
+        
+        /* --- Notre Approche (Jeunesse) --- */
+        .advantages-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; 
+            margin-top: 40px; 
+        }
+        .advantage-item { 
+            padding: 30px; 
+            border-radius: 8px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            background-color: var(--white-color); 
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary-color);
+        }
+        .advantage-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .advantage-item i { 
+            font-size: 3em; 
+            color: var(--secondary-color); 
+            margin-bottom: 15px; 
+            display: block; 
+        }
+        .advantage-item h3 { 
+            font-size: 1.3em; 
+            color: var(--dark-blue); 
+            font-weight: 700; 
+            margin-bottom: 10px;
+        }
+        
+        /* --- Niveaux de Maîtrise (CEFR / Young Learners) --- */
+        .cefr-levels { 
+            background-color: var(--light-grey); 
+            padding: 40px; 
+            border-radius: 10px; 
+        }
+        .cefr-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Plus de place pour les descriptions */
+            gap: 20px; 
+            margin-top: 20px; 
+        }
+        .level-card { 
+            background-color: var(--white-color); 
+            padding: 20px; 
+            border-left: 5px solid var(--primary-color); 
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); 
+            border-radius: 4px; 
+            transition: border-color 0.3s ease;
+        }
+        .level-card:nth-child(2n) { border-left-color: var(--secondary-color); }
+        .level-card:nth-child(3n) { border-left-color: var(--info-color); }
+        
+        .level-card h4 { 
+            font-size: 1.5em; 
+            font-weight: 700; 
+            color: var(--primary-color); 
+            margin-bottom: 5px; 
+        }
+        .level-card .level-age {
+            font-size: 0.9em;
+            color: var(--dark-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .level-card p {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        /* --- Contenu Dynamique (Cours) --- */
+        #dynamic-content { padding: 0; border: none; background-color: transparent; min-height: auto; display: block; text-align: left; }
+        .course-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .course-explanation, .course-visuals { padding: 30px; background-color: var(--white-color); border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); border-top: 5px solid var(--primary-color); }
+        .course-explanation h3, .test-section h3 { color: var(--dark-blue); font-size: 1.8em; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--light-grey); }
+        .course-visuals { border-top: 5px solid var(--secondary-color); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .course-visuals img { max-width: 100%; height: auto; border-radius: 4px; margin-top: 15px; }
+        .test-section { padding: 30px; background-color: var(--light-grey); border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); margin-top: 40px; border-top: 5px solid var(--primary-color); }
+        .navigation-section { display: flex; justify-content: space-between; margin-top: 40px; padding: 20px; background-color: var(--white-color); border-radius: 8px; }
+
+        /* Media Queries pour le layout */
+        @media (max-width: 992px) {
+            .course-layout { grid-template-columns: 1fr; } 
+        }
+        @media (max-width: 768px) {
+            .advantages-grid { 
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation des ressources d'anglais">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown theme-vocab">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Vocabulaire</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'Y1', 'Starters', event)">Y1 Starters (6-8 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'Y2', 'Movers', event)">Y2 Movers (8-10 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'T1', 'Flyers', event)">T1 Flyers (10-12 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'T2', 'A2 Key for Schools', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'T3', 'B1 Preliminary for Schools', event)">T3 B1 Preliminary for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Vocabulaire', 'T4', 'B2 First for Schools', event)">T4 B2 First for Schools</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-grammar">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Grammaire</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'Y1', 'Starters', event)">Y1 Starters (6-8 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'Y2', 'Movers', event)">Y2 Movers (8-10 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'T1', 'Flyers', event)">T1 Flyers (10-12 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'T2', 'A2 Key for Schools', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'T3', 'B1 Preliminary for Schools', event)">T3 B1 Preliminary for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Grammaire', 'T4', 'B2 First for Schools', event)">T4 B2 First for Schools</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-listening">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Listening</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'Y1', 'Starters', event)">Y1 Starters (6-8 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'Y2', 'Movers', event)">Y2 Movers (8-10 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'T1', 'Flyers', event)">T1 Flyers (10-12 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'T2', 'A2 Key for Schools', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'T3', 'B1 Preliminary for Schools', event)">T3 B1 Preliminary for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Listening', 'T4', 'B2 First for Schools', event)">T4 B2 First for Schools</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-reading">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Reading & Writing</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'Y1', 'Starters', event)">Y1 Starters (6-8 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'Y2', 'Movers', event)">Y2 Movers (8-10 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'T1', 'Flyers', event)">T1 Flyers (10-12 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'T2', 'A2 Key for Schools', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'T3', 'B1 Preliminary for Schools', event)">T3 B1 Preliminary for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Reading/Writing', 'T4', 'B2 First for Schools', event)">T4 B2 First for Schools</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-speaking">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Speaking</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'Y1', 'Starters', event)">Y1 Starters (6-8 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'Y2', 'Movers', event)">Y2 Movers (8-10 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'T1', 'Flyers', event)">T1 Flyers (10-12 ans)</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'T2', 'A2 Key for Schools', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'T3', 'B1 Preliminary for Schools', event)">T3 B1 Preliminary for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Speaking', 'T4', 'B2 First for Schools', event)">T4 B2 First for Schools</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown theme-exam">
+                            <a href="#" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">Exam Prep</a>
+                            <ul class="nav-dropdown">
+                                <li><a href="#content-area" onclick="displayCourseContent('Exam Prep', 'Y1', 'Starters', event)">Y1 Starters</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Exam Prep', 'T2', 'A2 Key', event)">T2 A2 Key for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Exam Prep', 'T4', 'B2 First', event)">T4 B2 First for Schools</a></li>
+                                <li><a href="#content-area" onclick="displayCourseContent('Exam Prep', 'Gen', 'Autres Examens Scolaires', event)">Autres Examens Scolaires</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown theme-use-english" style="display:none;"></li>
+                        <li class="nav-item has-dropdown theme-certifications" style="display:none;"></li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="login.html" class="btn">
+                    <i class='bx bx-user' style="margin-right: 5px;"></i> MOI
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>L'Anglais par le Jeu et la Découverte</h1>
+                    <p class="subtitle">Des cours adaptés aux enfants (6-12 ans) et aux adolescents (13-17 ans), axés sur la communication, le plaisir et la réussite scolaire.</p>
+                    <a href="#presentation" class="btn btn-secondary btn-large btn-cta">Découvrir l'Approche Pédagogique</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="presentation" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Notre Pédagogie Jeunesse</h2>
+                    <p class="section-subtitle">Nous combinons l'apprentissage ludique pour les plus jeunes et la préparation académique pour les ados.</p>
+                </header>
+                
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h3>Apprentissage Ludique (Kids)</h3>
+                        <p>Activités basées sur des jeux, chansons et histoires pour une acquisition naturelle de la langue.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Préparation Scolaire (Teens)</h3>
+                        <p>Alignement sur les programmes scolaires pour garantir la réussite aux examens nationaux et internationaux.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Taille de Classe Réduite</h3>
+                        <p>Environnement sûr et attention individuelle pour maximiser l'interaction et la confiance en soi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ressources-cefr" class="section-padding bg-light-grey">
+            <div class="container cefr-levels">
+                <header class="section-header">
+                    <h2>Cheminement par Âge et Niveau</h2>
+                    <p class="section-subtitle">Nos programmes sont structurés pour suivre la croissance de l'enfant, du début de l'école primaire au lycée.</p>
+                </header>
+                
+                <div class="cefr-grid">
+                    <div class="level-card">
+                        <h4>Y1 Starters (Pre-A1)</h4>
+                        <p class="level-age">6-8 ans</p>
+                        <p>Découverte de l'anglais à travers des thèmes simples et des activités de base.</p>
+                    </div>
+                    <div class="level-card">
+                        <h4>Y2 Movers (A1)</h4>
+                        <p class="level-age">8-10 ans</p>
+                        <p>Développement de phrases simples et capacités d'interaction de base.</p>
+                    </div>
+                    <div class="level-card">
+                        <h4>T1 Flyers (A2)</h4>
+                        <p class="level-age">10-12 ans</p>
+                        <p>Préparation au niveau A2, capacité à communiquer dans des situations quotidiennes.</p>
+                    </div>
+                    <div class="level-card">
+                        <h4>T2 A2 Key for Schools</h4>
+                        <p class="level-age">12-14 ans (Collège)</p>
+                        <p>Validation des bases, lecture de textes courts et production écrite basique.</p>
+                    </div>
+                    <div class="level-card">
+                        <h4>T3 B1 Preliminary for Schools</h4>
+                        <p class="level-age">14-16 ans (Lycée Junior)</p>
+                        <p>Compréhension des points essentiels, autonomie limitée en conversation.</p>
+                    </div>
+                    <div class="level-card">
+                        <h4>T4 B2 First for Schools</h4>
+                        <p class="level-age">16-17 ans (Lycée Senior)</p>
+                        <p>Utilisation spontanée et aisée dans une large gamme de sujets académiques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-area" class="section-padding" style="padding-top: 40px;">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="course-title-header">Sélectionnez le Module Ados/Enfants</h2>
+                </header>
+                
+                <div id="dynamic-content" class="dynamic-content-placeholder">
+                    <p style="font-weight: bold; font-size: 1.1em; color: var(--primary-color);">Veuillez sélectionner une compétence et un niveau dans le menu ci-dessus pour afficher les ressources adaptées à cet âge.</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer">
+        <div class="container">
+            <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Votre partenaire pour l'excellence linguistique.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright-text">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+
+        // =========================================================
+        // 1. SIMULATION DE BASE DE DONNÉES DE COURS (JEUNESSE)
+        // =========================================================
+        const COURSE_DATA = {
+            'Vocabulaire': {
+                'Y1': { 
+                    title: "Le Vocabulaire des Couleurs et des Jouets (Starters)", 
+                    explanation: "Ce module utilise des jeux de mémoire et des chansons pour enseigner le vocabulaire de base autour des thèmes préférés des 6-8 ans (animaux, couleurs, jouets).", 
+                    visual: `<iframe width="100%" height="250" src="https://www.youtube.com/embed/videoseries?list=PLB0C522B9D9289C06" frameborder="0" allowfullscreen></iframe>`, 
+                    test: "Quiz visuel 'Associe l'image au mot' pour évaluer la rétention du vocabulaire.",
+                    nextLevel: "Y2 Movers (8-10 ans)"
+                },
+                'T4': {
+                    title: "Vocabulaire Thématique : Les Enjeux Environnementaux (B2 First)", 
+                    explanation: "Pour les adolescents, nous abordons des sujets complexes. Ce module couvre le vocabulaire nécessaire pour discuter des changements climatiques, de la pollution et des solutions écologiques.",
+                    visual: `<p style="color: #6c757d; font-style: italic;">[Image d'un groupe d'ados discutant de l'environnement]</p>`, 
+                    test: "Rédaction d'un essai argumentatif de 150 mots sur un thème environnemental.",
+                    nextLevel: "C1 Advanced" // Transition vers le niveau Adulte C1
+                },
+                // Les autres niveaux iront au Default
+            },
+            'Grammaire': {
+                'Y1': { 
+                    title: "Les Formes Courtes et les Noms (Y1 Starters)", 
+                    explanation: "Introduction douce aux structures très basiques comme 'It's a...' et le pluriel des noms par le biais de courtes histoires illustrées.", 
+                    visual: `<p style="color: #6c757d; font-style: italic;">[Image de personnages de dessins animés utilisant des formes courtes]</p>`,
+                    test: "Exercices de reconnaissance des formes grammaticales dans des bulles de BD.",
+                    nextLevel: "Y2 Movers (8-10 ans)"
+                },
+                'T3': {
+                    title: "Les Conditionnels : Type 1 et 2 (B1 Preliminary)", 
+                    explanation: "Étude des conditionnels pour permettre aux ados d'exprimer des hypothèses et des souhaits, essentielle pour la préparation aux examens B1/B2.",
+                    visual: `<p style="color: #6c757d; font-style: italic;">[Tableau grammatical simplifié des conditionnels]</p>`,
+                    test: "Quiz de 10 phrases à compléter en utilisant la forme correcte du conditionnel.",
+                    nextLevel: "T4 B2 First for Schools"
+                },
+                 // Les autres niveaux iront au Default
+            },
+             'Default': {
+                title: "Contenu Non Spécifié (Jeunesse)",
+                explanation: "Bienvenue sur ce module jeunesse ! Cette structure est prête à recevoir le contenu adapté à cet âge et niveau. Veuillez sélectionner un cours d'exemple dans le menu (ex: Vocabulaire Y1 ou Grammaire T3).",
+                visual: `<i class='fas fa-smile' style="font-size: 5em; color: var(--secondary-color);"></i>`,
+                test: "Aucun test disponible. Veuillez sélectionner un cours d'exemple.",
+                nextLevel: "N/A"
+            }
+        };
+
+        // =========================================================
+        // 2. LOGIQUE D'AFFICHAGE DU CONTENU (IDENTIQUE À ADULTS.HTML)
+        // =========================================================
+        
+        function displayCourseContent(skill, levelCode, levelName, event) {
+            event.preventDefault(); 
+            
+            const contentDiv = document.getElementById('dynamic-content');
+            const headerTitle = document.getElementById('course-title-header');
+            
+            const course = COURSE_DATA[skill] && COURSE_DATA[skill][levelCode] 
+                ? COURSE_DATA[skill][levelCode] 
+                : COURSE_DATA['Default'];
+            
+            headerTitle.textContent = `${skill} : ${levelName} (${levelCode})`;
+
+            const courseHtml = `
+                <div class="course-layout">
+                    <div class="course-explanation">
+                        <h3><i class="fas fa-child" style="color: var(--primary-color);"></i> Leçon : ${course.title}</h3>
+                        <p>${course.explanation}</p>
+                        <p style="margin-top: 15px; font-style: italic;">
+                            Objectif : Acquérir la compétence ${skill.toLowerCase()} au niveau ${levelName}.
+                        </p>
+                    </div>
+
+                    <div class="course-visuals">
+                        <h4><i class="fas fa-gamepad" style="color: var(--secondary-color);"></i> Activité / Média</h4>
+                        <div style="margin-top: 10px; width: 100%;">
+                            ${course.visual}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-section">
+                    <h3><i class="fas fa-trophy" style="color: var(--primary-color);"></i> Évaluez-vous</h3>
+                    <p>${course.test}</p>
+                    <button class="btn btn-secondary btn-large" style="margin-top: 20px;">
+                        <i class="fas fa-star"></i> Commencer le Challenge
+                    </button>
+                </div>
+
+                <div class="navigation-section">
+                    <div>
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Revenir au Module Précédent
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#" class="btn btn-success">
+                            Aller au Niveau Suivant : ${course.nextLevel} <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            contentDiv.innerHTML = courseHtml;
+            document.getElementById('content-area').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Aptis (British Council) | Centre Agréé ITEB AFRICA</title>
+    <meta name="description" content="Passez le test Aptis (General, Advanced ou for Teens) à ITEB Africa. Un test flexible et reconnu pour évaluer rapidement vos compétences en anglais.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Exam Rose) */
+        /* ========================================= */
+        :root {
+            --primary-color: #e83e8c; /* Rose - Thème Examens */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            /* Couleurs de Thèmes pour la Navigation (Réutilisées) */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1;
+            --color-resources: #00bcd4;
+            --success-color: #28a745; /* Vert pour les certifications */
+            --info-color: #17a2b8; 
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #d12e79; border-color: #d12e79; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Standardisé)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        .nav-item-learning .nav-link { border-color: var(--color-learning); }
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); }
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 250px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style Actif pour la Navigation Examen */
+        .nav-item-exam .nav-link { border-bottom: 3px solid var(--color-exam); } 
+        /* Souligner l'élément Aptis dans le Dropdown */
+        .nav-dropdown a.active-subpage { font-weight: 700; background-color: var(--light-grey); }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES "APTIS"          */
+        /* ================================================= */
+        .hero-subpage { 
+            padding-top: 50px; 
+            padding-bottom: 50px; 
+            background-color: var(--primary-color); /* Rose */
+            color: var(--white-color); 
+            text-align: center;
+        }
+        .hero-subpage h1 { 
+            font-size: 2.8em; 
+            line-height: 1.1; 
+            font-weight: 800;
+            color: var(--white-color); 
+        }
+        .hero-subpage .subtitle { 
+            font-size: 1.2em; 
+            color: rgba(255, 255, 255, 0.9); 
+            max-width: 800px; 
+            margin: 0 auto 25px auto; 
+        }
+
+        /* --- Caractéristiques/Avantages Aptis --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        .feature-card i {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .feature-card h3 {
+            font-size: 1.2em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        /* --- Tableau de Format --- */
+        .aptis-table-container {
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        .aptis-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .aptis-table th, .aptis-table td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+        }
+        .aptis-table thead th {
+            background-color: var(--dark-blue);
+            color: var(--white-color);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .aptis-table tbody tr:nth-child(even) {
+            background-color: var(--light-grey);
+        }
+        .aptis-table tbody td strong {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-learning">
+                            <a href="adults.html" class="nav-link">Learn English</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li><a href="adults.html">Adultes & Étudiants</a></li>
+                                <li><a href="kids-teens.html">Enfants & Adolescents</a></li>
+                                <li><a href="learn-online.html">Cours en Ligne</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li><a href="aptis.html" class="active-subpage">Aptis</a></li> <li><a href="exam.html">TOEFL / IELTS</a></li>
+                                <li><a href="certification-centers.html">Centres d'examen</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="corporate-solutions.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="corporate-solutions.html">Solutions Entreprises</a></li>
+                                <li><a href="teachers-resources.html">Ressources Enseignants</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#booking-section" class="btn btn-secondary">
+                    <i class='bx bxs-calendar-check' style="margin-right: 5px;"></i> Réserver Aptis
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Aptis : Le Test d'Anglais Flexible du British Council</h1>
+                    <p class="subtitle">Obtenez une évaluation précise et rapide de vos compétences linguistiques selon le cadre européen (CECR), pour l'emploi ou la formation.</p>
+                    <a href="#booking-section" class="btn btn-secondary btn-large btn-cta">
+                        <i class="fas fa-arrow-alt-circle-right" style="margin-right: 8px;"></i> Commencer l'Inscription
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="aptis-features" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Pourquoi choisir Aptis ?</h2>
+                    <p>L'Aptis offre de nombreux avantages par rapport aux tests traditionnels pour les candidats individuels et les entreprises.</p>
+                </header>
+                
+                <div class="feature-grid">
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Rapidité</h3>
+                        <p>Obtenez vos résultats en quelques jours seulement après le passage de l'examen.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Flexibilité</h3>
+                        <p>Choisissez les compétences que vous souhaitez tester (General, Advanced ou for Teens).</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>Fiabilité</h3>
+                        <p>Délivré par le British Council, l'Aptis est aligné sur le Cadre Européen Commun de Référence (CECR).</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Abordable</h3>
+                        <p>Une solution économique pour la certification professionnelle et l'évaluation interne.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aptis-structure" class="section-padding bg-light-grey">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Structure et Format du Test Aptis</h2>
+                    <p>Le test commence par la composante de base, puis s'ajoute les modules de compétences choisis.</p>
+                </header>
+                
+                <div class="aptis-table-container">
+                    <table class="aptis-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Durée (Approx.)</th>
+                                <th>Format</th>
+                                <th>Évaluation (CECR)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Grammaire & Vocabulaire</td>
+                                <td>25 minutes</td>
+                                <td>25 questions de grammaire / 25 questions de vocabulaire</td>
+                                <td>Score Numérique (0-50)</td>
+                            </tr>
+                            <tr>
+                                <td>Listening (Écoute)</td>
+                                <td>40 minutes</td>
+                                <td>20 tâches (conversations, messages, annonces)</td>
+                                <td>A1 à C</td>
+                            </tr>
+                            <tr>
+                                <td>Reading (Lecture)</td>
+                                <td>35 minutes</td>
+                                <td>4 tâches de compréhension (compléter, appariement)</td>
+                                <td>A1 à C</td>
+                            </tr>
+                            <tr>
+                                <td>Writing (Écriture)</td>
+                                <td>45 minutes</td>
+                                <td>4 tâches (formel/informel, description, argumentation)</td>
+                                <td>A1 à C</td>
+                            </tr>
+                            <tr>
+                                <td>Speaking (Expression Orale)</td>
+                                <td>12 minutes</td>
+                                <td>4 parties (questions personnelles, description, comparaison, argumentation)</td>
+                                <td>A1 à C</td>
+                            </tr>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4">Durée Totale : Environ 3 heures (Base + 3 compétences)</td>
+                                </tr>
+                            </tfoot>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <section id="booking-section" class="section-padding" style="background-color: var(--primary-color); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Réservez Votre Examen Aptis Aujourd'hui</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Les places sont limitées. Contactez-nous pour connaître les prochaines dates de session Aptis General, Advanced ou for Teens à ITEB Africa.</p>
+                <a href="contact.html?exam=Aptis-Reservation" class="btn btn-large btn-secondary" style="margin-top: 25px;">
+                    <i class="fas fa-calendar-alt" style="margin-right: 10px;"></i> Je veux réserver mon test Aptis
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Centre d'Examens Agréé British Council.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

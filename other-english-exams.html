@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autres Examens d'Anglais (TOEFL, TOEIC, Cambridge) | ITEB AFRICA</title>
+    <meta name="description" content="Découvrez nos options pour passer le TOEFL, le TOEIC, les tests Cambridge ou Linguaskill. Certifications professionnelles et académiques.">
+    <link rel="icon" href="images/logoiteb.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* ========================================= */
+        /* 1. RàZ & Variables (Couleurs Exam Rose) */
+        /* ========================================= */
+        :root {
+            --primary-color: #e83e8c; /* Rose - Thème Examens */
+            --secondary-color: #ff9800; /* Orange (Accentuation/CTA) */
+            --dark-blue: #0b1a3d; 
+            --light-grey: #f4f7f9; 
+            --text-color: #333;
+            --white-color: #fff;
+            --font-primary: 'Poppins', sans-serif;
+            --section-padding: 80px; 
+            --header-height: 55px; 
+            --border-radius: 8px;
+            /* Couleurs de Thèmes pour la Navigation (Réutilisées) */
+            --color-learning: #28a745; 
+            --color-exam: #e83e8c; 
+            --color-business: #6f42c1;
+            --color-resources: #00bcd4;
+        }
+        
+        /* Reset et Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-primary); line-height: 1.6; color: var(--text-color); background-color: var(--white-color); overflow-x: hidden; padding-top: var(--header-height); }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--secondary-color); text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: var(--section-padding) 0; }
+        
+        /* Boutons */
+        .btn { padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: var(--white-color); border-color: var(--primary-color); }
+        .btn-primary:hover { background-color: #d12e79; border-color: #d12e79; transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--secondary-color); color: var(--white-color); border-color: var(--secondary-color); }
+        .btn-large { padding: 14px 30px; font-size: 1.05em; }
+        .btn-secondary:hover { transform: translateY(-1px); background-color: #fb8c00; border-color: #fb8c00; }
+
+        /* Typographie de section */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.4em; color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; }
+        .section-header p { font-size: 1.1em; color: #666; }
+        
+        /* ================================================= */
+        /* 2. STYLES DE LA NAVIGTION (Standardisé)              */
+        /* ================================================= */
+        .main-header { 
+            background-color: var(--white-color); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: var(--header-height); display: flex; align-items: center; 
+        }
+        .header-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-left { display: flex; align-items: center; height: var(--header-height); }
+        .logo-nav { padding: 0 15px; height: 100%; display: flex; align-items: center; }
+        .logo-nav img { height: 30px; }
+        .nav-list { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-link { display: block; padding: 0 15px; height: var(--header-height); line-height: var(--header-height); color: var(--dark-blue); font-weight: 600; white-space: nowrap; transition: background-color 0.2s; border-bottom: 3px solid transparent; }
+        .nav-link:hover { background-color: rgba(0, 0, 0, 0.05); }
+        
+        /* Thèmes pour la Nav */
+        .nav-item-learning .nav-link { border-color: var(--color-learning); }
+        .nav-item-exam .nav-link { border-color: var(--color-exam); }
+        .nav-item-business .nav-link { border-color: var(--color-business); }
+        .nav-item-resources .nav-link { border-color: var(--color-resources); }
+
+        /* Styles Dropdown */
+        .nav-item { position: relative; }
+        .nav-dropdown { list-style: none; padding: 0; margin: 0; position: absolute; top: 100%; left: 0; min-width: 280px; background-color: var(--white-color); border: 1px solid var(--light-grey); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 1001; display: none; border-top: 3px solid var(--primary-color); border-radius: 0 0 4px 4px; }
+        .nav-item:hover .nav-dropdown { display: block; }
+        .nav-dropdown li a { display: block; padding: 10px 15px; color: var(--text-color); font-size: 0.95em; }
+        .nav-dropdown li a:hover { background-color: var(--light-grey); color: var(--primary-color); }
+        
+        /* Style Actif pour la Navigation Examen */
+        .nav-item-exam .nav-link { border-bottom: 3px solid var(--color-exam); } 
+        /* Marquer l'élément 'Autres Examens' */
+        .nav-dropdown a.active-subpage { font-weight: 700; background-color: var(--light-grey); }
+
+        /* ================================================= */
+        /* 3. STYLES DES SECTIONS SPECIFIQUES              */
+        /* ================================================= */
+        .hero-subpage { 
+            padding-top: 50px; 
+            padding-bottom: 50px; 
+            background-color: var(--primary-color); /* Rose */
+            color: var(--white-color); 
+            text-align: center;
+        }
+        .hero-subpage h1 { 
+            font-size: 2.8em; 
+            line-height: 1.1; 
+            font-weight: 800;
+            color: var(--white-color); 
+        }
+        .hero-subpage .subtitle { 
+            font-size: 1.2em; 
+            color: rgba(255, 255, 255, 0.9); 
+            max-width: 800px; 
+            margin: 0 auto 25px auto; 
+        }
+
+        /* --- Cartes des Examens Alternatifs --- */
+        .exam-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .exam-card {
+            background-color: var(--white-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--primary-color); 
+        }
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .exam-card h3 {
+            font-size: 1.8em;
+            color: var(--dark-blue);
+            margin-bottom: 5px;
+        }
+        .exam-card .level {
+            font-size: 0.95em;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .exam-card p {
+            font-size: 1em;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .exam-card .btn-info {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        .exam-card .btn-info:hover {
+            background-color: #d12e79; 
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header role="banner" class="main-header">
+        <div class="container header-container">
+            <div class="nav-left">
+                <div class="logo-nav">
+                    <a href="index.html"><img src="images/logoiteb.png" alt="Logo ITEB Africa"></a>
+                </div>
+                <nav class="bc-primary-nav" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li class="nav-item nav-home"><a href="index.html" class="nav-link">Accueil</a></li>
+                        
+                        <li class="nav-item has-dropdown nav-item-learning">
+                            <a href="adults.html" class="nav-link">Learn English</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-learning);">
+                                <li><a href="adults.html">Adultes & Étudiants</a></li>
+                                <li><a href="kids-teens.html">Enfants & Adolescents</a></li>
+                                <li><a href="learn-online.html">Cours en Ligne</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item has-dropdown nav-item-exam">
+                            <a href="exam.html" class="nav-link">Examens</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-exam);">
+                                <li class="first leaf"><a href="https://takeielts.britishcouncil.org/" target="_blank">IELTS (International)</a></li>
+                                <li class="leaf"><a href="aptis.html">Aptis</a></li>
+                                <li class="leaf"><a href="other-english-exams.html" class="active-subpage">Autres Examens d'Anglais</a></li> <li class="leaf"><a href="exam.html">Certifications Écoles Internationales</a></li>
+                                <li class="last leaf"><a href="exam.html">Services d'Examens Mondiaux</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-dropdown nav-item-business">
+                            <a href="corporate-solutions.html" class="nav-link">Services Pro</a>
+                            <ul class="nav-dropdown" style="border-top-color: var(--color-business);">
+                                <li><a href="corporate-solutions.html">Solutions Entreprises</a></li>
+                                <li><a href="teachers-resources.html">Ressources Enseignants</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item nav-item-resources">
+                            <a href="learner-websites.html" class="nav-link">Ressources</a>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="nav-moi">
+                <a href="#booking-section" class="btn btn-secondary">
+                    <i class='bx bxs-calendar-check' style="margin-right: 5px;"></i> Contact Examens
+                </a>
+            </div>
+
+        </div>
+    </header>
+    
+    <main class="main-content-area" id="main-content">
+        
+        <section class="hero-subpage">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>TOEFL, TOEIC, Linguaskill & Autres Certifications</h1>
+                    <p class="subtitle">Nous vous accompagnons dans le choix et la préparation des certifications d'anglais les plus reconnues pour vos études, votre carrière ou votre visa.</p>
+                    <a href="#exam-list" class="btn btn-secondary btn-large btn-cta">
+                        <i class="fas fa-search" style="margin-right: 8px;"></i> Explorer les Tests
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="exam-list" class="section-padding">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Nos Programmes de Préparation et d'Inscription</h2>
+                    <p>Chaque examen répond à un besoin spécifique. Trouvez celui qui correspond à votre projet.</p>
+                </header>
+                
+                <div class="exam-card-grid">
+                    
+                    <div class="exam-card">
+                        <h3>TOEFL iBT</h3>
+                        <p class="level">Test d'Anglais Académique (Études)</p>
+                        <p>Le test standard pour l'admission dans les universités nord-américaines et dans de nombreuses institutions à travers le monde.</p>
+                        <a href="contact.html?exam=TOEFL" class="btn-info">
+                            Préparation & Inscription <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>TOEIC (L&R)</h3>
+                        <p class="level">Test d'Anglais Professionnel (Business)</p>
+                        <p>Évalue la capacité à utiliser l'anglais dans un contexte professionnel quotidien, essentiel pour l'emploi ou la promotion.</p>
+                        <a href="contact.html?exam=TOEIC" class="btn-info">
+                            Préparation & Inscription <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>Linguaskill</h3>
+                        <p class="level">Test Rapide pour Entreprises et Universités</p>
+                        <p>Un test adaptatif en ligne, rapide et fiable, délivrant des résultats précis basés sur le CECR en 48h.</p>
+                        <a href="contact.html?exam=Linguaskill" class="btn-info">
+                            Information & Démo <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>TFI / TEP</h3>
+                        <p class="level">Tests de Maîtrise Bilingue</p>
+                        <p>Tests mesurant le niveau de compétence en anglais (TEP) ou en français (TFI) dans un environnement professionnel.</p>
+                        <a href="contact.html?exam=TFI-TEP" class="btn-info">
+                            Détails & Tarifs <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="preparation" class="section-padding bg-light-grey">
+            <div class="container" style="max-width: 900px;">
+                <header class="section-header">
+                    <h2>Notre Engagement pour Votre Réussite</h2>
+                </header>
+                
+                <div class="flex-container" style="display: flex; gap: 30px; text-align: left; align-items: flex-start;">
+                    <div style="flex: 1;">
+                        <h3 style="color: var(--dark-blue); margin-bottom: 15px;"><i class="fas fa-graduation-cap" style="color: var(--primary-color); margin-right: 10px;"></i> Méthodologie Testée</h3>
+                        <p>Nos cours sont spécifiquement conçus pour chaque format d'examen, maximisant votre score et réduisant le stress.</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="color: var(--dark-blue); margin-bottom: 15px;"><i class="fas fa-desktop" style="color: var(--primary-color); margin-right: 10px;"></i> Flexibilité d'Apprentissage</h3>
+                        <p>Choisissez entre nos cours en présentiel, nos classes virtuelles ou nos kits de préparation en ligne auto-guidés.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="booking-section" class="section-padding" style="background-color: var(--primary-color); color: var(--white-color);">
+            <div class="container" style="text-align: center;">
+                <h2>Prêt à Obtenir Votre Certification ?</h2>
+                <p style="font-size: 1.1em; color: rgba(255, 255, 255, 0.8);">Contactez-nous pour un conseil personnalisé sur le meilleur examen pour votre parcours et les prochaines sessions.</p>
+                <a href="contact.html?topic=other-exam-info" class="btn btn-large btn-secondary" style="margin-top: 25px;">
+                    <i class="fas fa-envelope" style="margin-right: 10px;"></i> Demander Plus d'Informations
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer role="contentinfo" class="site-footer" style="background-color: var(--dark-blue);">
+        <div class="container">
+             <div style="text-align: center; padding: 40px 0;">
+                <p style="color: rgba(255, 255, 255, 0.9);">ITEB <span style="color: var(--secondary-color);">AFRICA</span> - Centre de Préparation et d'Examens.</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="background-color: #081229; color: #aaa; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container">
+                <p class="copyright-text" style="font-size: 0.9em; text-align: center;">&copy; <span id="current-year">2025</span> ITEB AFRICA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
